@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 1. Tổng quan về ngôn ngữ C – Lập trình C</title><style>
+:root{--navy:#1f3a5f;--blue:#2e6da4;--bg:#f6f7f9;--line:#dde2e8;--ink:#1d2329;--muted:#5b6672}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16.5px}
+header{background:var(--navy);color:#fff;padding:14px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header a{color:#cfe0f3;text-decoration:none;font-size:14px}header a:hover{color:#fff}header .brand{font-weight:600;color:#fff;font-size:15px;margin-right:auto}
+.wrap{display:flex;max-width:1240px;margin:0 auto;gap:28px;padding:24px}
+nav.toc{position:sticky;top:16px;align-self:flex-start;width:250px;flex-shrink:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:14px}
+nav.toc b{display:block;margin-bottom:6px;color:var(--navy)}nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:3px 0}nav.toc a:hover{color:var(--blue)}
+main{flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px 40px 40px}
+h1{color:var(--navy);margin:0 0 4px;font-size:30px}.sub{color:var(--muted);margin:0 0 22px}
+h2{color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:6px;margin-top:38px;font-size:23px}h3{color:var(--blue);margin-top:26px;font-size:18.5px}
+code{font-family:Consolas,"Courier New",monospace;background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#1e2530;color:#e3e8ee;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:14.5px;line-height:1.5}
+pre code{background:none;padding:0;color:inherit;font-size:inherit}
+pre.out{background:#f1f4f1;color:#22412a;border-left:4px solid #5a9e6f;font-family:Consolas,monospace}
+pre.out i{color:#9a5b00;font-style:normal;font-weight:600}
+.k{color:#7cb7ff}.s{color:#e6c07b}.c{color:#7f8c99;font-style:italic}.p{color:#d08ae8}.n{color:#f2a07b}.t{color:#5fd3bc}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:#eaf0f6;color:var(--navy)}
+table.arr td{text-align:center;font-family:Consolas,monospace}
+.note,.tip,.warn,.hw{padding:12px 16px;border-radius:6px;margin:16px 0;border-left:4px solid}
+.note{background:#eef5fc;border-color:var(--blue)}.tip{background:#eef8f0;border-color:#4a9a62}.warn{background:#fdf3e8;border-color:#d9822b}.hw{background:#f4f1fb;border-color:#7a5cc2}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}.flow div{background:#eaf0f6;border:1px solid #c5d3e2;border-radius:6px;padding:8px 12px;text-align:center;font-size:14px}.flow span{color:var(--muted);font-weight:600}
+kbd{border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:.85em;background:#fafafa}
+.pager{display:flex;justify-content:space-between;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}.pager a{color:var(--blue);text-decoration:none;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin:20px 0}
+.card{border:1px solid var(--line);border-radius:8px;padding:18px;text-decoration:none;color:var(--ink);background:#fff;transition:.15s}.card:hover{border-color:var(--blue);box-shadow:0 2px 10px rgba(31,58,95,.12)}
+.card .no{color:var(--blue);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}.card h3{margin:4px 0 8px;color:var(--navy)}.card p{margin:0;color:var(--muted);font-size:14.5px}
+@media(max-width:900px){nav.toc{display:none}main{padding:20px}.wrap{padding:12px}}
+@media print{header,nav.toc,.pager{display:none}main{border:none}}
+</style></head><body>
+<header><span class="brand">LẬP TRÌNH C – Học viện Kỹ thuật và Công nghệ an ninh</span><a href="index.html">Trang chủ</a><a href="chuong1.html">Chương 1</a><a href="chuong2.html">Chương 2</a><a href="chuong3.html">Chương 3</a><a href="chuong4.html">Chương 4</a><a href="chuong5.html">Chương 5</a></header>
+<div class="wrap"><nav class="toc"><b>Nội dung</b><a href="#gioi-thieu">1.1. Giới thiệu ngôn ngữ C</a><a href="#bien-dich">1.2. Quá trình biên dịch một chương trình C</a><a href="#moi-truong">1.3. Môi trường lập trình</a><a href="#cau-truc">1.4. Cấu trúc một chương trình C</a><a href="#tu-vung">1.5. Bộ ký tự, từ khóa và định danh</a><a href="#vao-ra">1.6. Nhập và xuất dữ liệu cơ bản</a><a href="#loi">1.7. Các loại lỗi thường gặp</a><a href="#tom-tat">Tóm tắt chương</a></nav><main><h1>Chương 1. Tổng quan về ngôn ngữ C</h1><p class="sub">Lịch sử, đặc điểm, quá trình biên dịch, môi trường lập trình, cấu trúc chương trình, nhập xuất cơ bản, các loại lỗi.</p>
+<h2 id="gioi-thieu">1.1. Giới thiệu ngôn ngữ C</h2>
+<p>C là ngôn ngữ lập trình bậc trung (mid-level) do <b>Dennis Ritchie</b> phát triển tại phòng thí nghiệm Bell Labs (Mỹ) vào khoảng năm 1972, ban đầu để viết lại hệ điều hành UNIX. Gọi là “bậc trung” vì C vừa có cú pháp gần với ngôn ngữ tự nhiên như các ngôn ngữ bậc cao, vừa cho phép thao tác trực tiếp với bộ nhớ và phần cứng như hợp ngữ (assembly).</p>
+<p>Ngôn ngữ C đã được chuẩn hóa qua nhiều phiên bản: <b>C89/C90</b> (ANSI C), <b>C99</b>, <b>C11</b>, <b>C17</b> và <b>C23</b>. Trong học phần này, chúng ta sử dụng các tính năng có trong chuẩn C99 — được hầu hết trình biên dịch hỗ trợ.</p>
+
+<h3>Đặc điểm nổi bật</h3>
+<ul>
+<li><b>Hiệu năng cao:</b> chương trình C được dịch trực tiếp sang mã máy nên chạy rất nhanh, tốn ít bộ nhớ.</li>
+<li><b>Gọn, ít từ khóa:</b> chuẩn C89 chỉ có 32 từ khóa; phần lớn chức năng nằm trong các thư viện chuẩn.</li>
+<li><b>Lập trình có cấu trúc:</b> chương trình được chia thành các hàm, mỗi hàm thực hiện một nhiệm vụ.</li>
+<li><b>Khả chuyển (portable):</b> mã nguồn C viết đúng chuẩn có thể biên dịch trên nhiều hệ điều hành, nhiều loại máy khác nhau.</li>
+<li><b>Thao tác bộ nhớ trực tiếp:</b> thông qua con trỏ — mạnh mẽ nhưng đòi hỏi người lập trình cẩn thận.</li>
+</ul>
+
+<h3>Vì sao cán bộ kỹ thuật an ninh cần học C?</h3>
+<ul>
+<li>Phần lớn hệ điều hành (Linux, nhân Windows), trình điều khiển thiết bị, phần mềm nhúng trong camera, thiết bị định vị, bộ định tuyến… được viết bằng C.</li>
+<li>Hiểu C giúp phân tích các lỗ hổng bảo mật kinh điển như <i>tràn bộ đệm (buffer overflow)</i>, hiểu cách mã độc hoạt động ở mức thấp, phục vụ công tác bảo đảm an toàn thông tin và điều tra số.</li>
+<li>C là nền tảng để học tiếp C++, Java, C#, Python (trình thông dịch Python chuẩn – CPython – cũng được viết bằng C).</li>
+</ul>
+
+<h2 id="bien-dich">1.2. Quá trình biên dịch một chương trình C</h2>
+<p>Máy tính chỉ hiểu mã máy (dãy bit 0 và 1). Mã nguồn C (tệp <code>.c</code>) phải đi qua 4 giai đoạn để trở thành tệp thực thi (<code>.exe</code> trên Windows):</p>
+<div class="flow">
+<div><b>Mã nguồn</b><br><small>bai1.c</small></div><span>→</span>
+<div><b>1. Tiền xử lý</b><br><small>xử lý #include, #define</small></div><span>→</span>
+<div><b>2. Biên dịch</b><br><small>dịch sang hợp ngữ</small></div><span>→</span>
+<div><b>3. Hợp dịch</b><br><small>tạo mã đối tượng .o</small></div><span>→</span>
+<div><b>4. Liên kết</b><br><small>ghép thư viện → .exe</small></div>
+</div>
+<ol>
+<li><b>Tiền xử lý (preprocessing):</b> chép nội dung các tệp tiêu đề được <code>#include</code> vào mã nguồn, thay thế các hằng <code>#define</code>, loại bỏ chú thích.</li>
+<li><b>Biên dịch (compiling):</b> kiểm tra cú pháp; nếu có lỗi, trình biên dịch báo lỗi kèm số dòng. Nếu không lỗi, mã nguồn được dịch sang hợp ngữ.</li>
+<li><b>Hợp dịch (assembling):</b> chuyển hợp ngữ thành mã máy, lưu ở tệp đối tượng.</li>
+<li><b>Liên kết (linking):</b> ghép mã đối tượng với mã của các hàm thư viện (như <code>printf</code>, <code>scanf</code>) để tạo tệp thực thi hoàn chỉnh.</li>
+</ol>
+<div class="note"><b>Lưu ý về đuôi tệp .c và .cpp:</b> tệp <code>.c</code> được dịch theo ngôn ngữ C, tệp <code>.cpp</code> được dịch theo C++. Do C++ gần như bao trùm C, các chương trình trong học phần (lưu dạng <code>.cpp</code> để thuận tiện với Dev-C++) vẫn viết hoàn toàn bằng cú pháp chuẩn của C và biên dịch đúng với cả hai loại trình biên dịch.</div>
+
+<h2 id="moi-truong">1.3. Môi trường lập trình</h2>
+<p>Để lập trình C cần hai thành phần: <b>trình soạn thảo</b> để viết mã và <b>trình biên dịch</b> (phổ biến nhất là GCC – GNU Compiler Collection; trên Windows dùng bản MinGW). Các môi trường tích hợp (IDE) gộp cả hai:</p>
+<table>
+<tr><th>Công cụ</th><th>Đặc điểm</th><th>Phù hợp</th></tr>
+<tr><td>Dev-C++</td><td>Nhẹ, cài đặt đơn giản, có sẵn trình biên dịch. Nhấn <kbd>F11</kbd> để dịch và chạy.</td><td>Người mới học</td></tr>
+<tr><td>Code::Blocks</td><td>Miễn phí, đa nền tảng, có trình gỡ lỗi (debugger).</td><td>Học tập, bài tập lớn</td></tr>
+<tr><td>Visual Studio Code + GCC</td><td>Trình soạn thảo hiện đại, nhiều tiện ích mở rộng; cần cài thêm trình biên dịch.</td><td>Người đã quen</td></tr>
+</table>
+<p>Biên dịch bằng dòng lệnh với GCC:</p>
+<pre class="out">gcc bai1.c -o bai1      (dịch tệp bai1.c thành chương trình bai1)
+bai1                    (chạy chương trình trên Windows; Linux dùng ./bai1)</pre>
+
+<h2 id="cau-truc">1.4. Cấu trúc một chương trình C</h2>
+<p>Chương trình C đầu tiên — in lời chào ra màn hình:</p>
+<pre><code>/* Chuong trinh dau tien: in loi chao */
+#include &lt;stdio.h&gt;
+
+int main() {
+    printf("Xin chao Hoc vien Ky thuat va Cong nghe an ninh!\n");
+    return 0;
+}</code></pre>
+<pre class="out">Xin chao Hoc vien Ky thuat va Cong nghe an ninh!</pre>
+<p>Giải thích từng thành phần:</p>
+<table>
+<tr><th>Thành phần</th><th>Ý nghĩa</th></tr>
+<tr><td><code>/* ... */</code></td><td>Chú thích (comment) — trình biên dịch bỏ qua, dùng để giải thích mã nguồn. Chú thích một dòng dùng <code>// ...</code> (từ chuẩn C99).</td></tr>
+<tr><td><code>#include &lt;stdio.h&gt;</code></td><td>Chỉ thị tiền xử lý, nạp thư viện vào/ra chuẩn (<b>st</b>andar<b>d</b> <b>i</b>nput <b>o</b>utput), trong đó có <code>printf</code>, <code>scanf</code>.</td></tr>
+<tr><td><code>int main()</code></td><td>Hàm chính. Mọi chương trình C <b>bắt buộc</b> có đúng một hàm <code>main</code>; chương trình bắt đầu chạy từ đây. <code>int</code> cho biết hàm trả về số nguyên.</td></tr>
+<tr><td><code>{ ... }</code></td><td>Cặp ngoặc nhọn bao thân hàm (khối lệnh).</td></tr>
+<tr><td><code>printf(...);</code></td><td>Câu lệnh in ra màn hình. <code>\n</code> là ký tự xuống dòng. Mỗi câu lệnh kết thúc bằng dấu chấm phẩy <code>;</code>.</td></tr>
+<tr><td><code>return 0;</code></td><td>Kết thúc hàm <code>main</code>, trả về 0 cho hệ điều hành để báo chương trình kết thúc bình thường.</td></tr>
+</table>
+<p>Một chương trình C đầy đủ thường gồm các phần theo thứ tự:</p>
+<pre><code>#include &lt;stdio.h&gt;        /* 1. Khai bao thu vien */
+#define GIOI_HAN 60       /* 2. Dinh nghia hang so */
+
+int tinhVuot(int tocDo); /* 3. Khai bao nguyen mau ham */
+
+int main() {             /* 4. Ham chinh */
+    int tocDo = 75;
+    printf("Vuot %d km/h\n", tinhVuot(tocDo));
+    return 0;
+}
+
+int tinhVuot(int tocDo) { /* 5. Dinh nghia cac ham */
+    return tocDo - GIOI_HAN;
+}</code></pre>
+<pre class="out">Vuot 15 km/h</pre>
+
+<h2 id="tu-vung">1.5. Bộ ký tự, từ khóa và định danh</h2>
+<h3>Bộ ký tự</h3>
+<p>C sử dụng: chữ cái <code>A–Z</code>, <code>a–z</code>; chữ số <code>0–9</code>; các ký hiệu <code>+ - * / % = &lt; &gt; ( ) { } [ ] ; , . &amp; | ! ? : # " '</code>…; dấu cách, tab, xuống dòng. <b>C phân biệt chữ hoa và chữ thường</b>: <code>tocDo</code>, <code>TocDo</code> và <code>TOCDO</code> là ba tên khác nhau.</p>
+<h3>Từ khóa (keyword)</h3>
+<p>Là các từ dành riêng có ý nghĩa xác định, không được dùng làm tên biến, tên hàm. Một số từ khóa thường gặp:</p>
+<pre class="out">int  char  float  double  void  if  else  switch  case  default  break
+for  while  do  continue  return  const  sizeof  struct  unsigned  long</pre>
+<h3>Định danh (identifier) – quy tắc đặt tên</h3>
+<ul>
+<li>Chỉ gồm chữ cái, chữ số và dấu gạch dưới <code>_</code>; <b>không</b> bắt đầu bằng chữ số; không chứa dấu cách, không có dấu tiếng Việt.</li>
+<li>Không trùng từ khóa.</li>
+<li>Nên đặt tên có ý nghĩa. Học phần dùng kiểu <b>camelCase</b>: <code>soCanBo</code>, <code>tocDoGioiHan</code>, <code>tinhVanToc()</code>.</li>
+</ul>
+<table>
+<tr><th>Tên hợp lệ</th><th>Tên không hợp lệ</th><th>Lý do</th></tr>
+<tr><td><code>bienSo</code></td><td><code>bien so</code></td><td>Chứa dấu cách</td></tr>
+<tr><td><code>xe2banh</code></td><td><code>2banh</code></td><td>Bắt đầu bằng chữ số</td></tr>
+<tr><td><code>so_vu_viec</code></td><td><code>số_vụ</code></td><td>Có dấu tiếng Việt</td></tr>
+<tr><td><code>diemTB</code></td><td><code>float</code></td><td>Trùng từ khóa</td></tr>
+</table>
+
+<h2 id="vao-ra">1.6. Nhập và xuất dữ liệu cơ bản</h2>
+<p>Hai hàm quan trọng nhất của thư viện <code>stdio.h</code>:</p>
+<ul>
+<li><code>printf("chuỗi định dạng", danh_sách_biến);</code> — in dữ liệu ra màn hình.</li>
+<li><code>scanf("chuỗi định dạng", &amp;biến1, &amp;biến2, ...);</code> — đọc dữ liệu từ bàn phím vào biến. Ký hiệu <code>&amp;</code> là “lấy địa chỉ của biến” (sẽ học kỹ ở Chương 5).</li>
+</ul>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int soCanBo;
+
+    printf("Nhap so can bo cua doi: ");
+    scanf("%d", &amp;soCanBo);
+    printf("Doi co %d can bo.\n", soCanBo);
+    return 0;
+}</code></pre>
+<pre class="out">Nhap so can bo cua doi: <i>12</i>
+Doi co 12 can bo.</pre>
+<p><code>%d</code> là <b>đặc tả định dạng</b> cho số nguyên. Chương 2 sẽ trình bày đầy đủ các đặc tả cho từng kiểu dữ liệu.</p>
+
+<h2 id="loi">1.7. Các loại lỗi thường gặp</h2>
+<table>
+<tr><th>Loại lỗi</th><th>Mô tả</th><th>Ví dụ</th></tr>
+<tr><td>Lỗi cú pháp (syntax error)</td><td>Viết sai quy tắc ngôn ngữ; trình biên dịch báo lỗi, không tạo được tệp chạy.</td><td>Thiếu <code>;</code>, thiếu <code>}</code>, viết <code>Printf</code> thay vì <code>printf</code>.</td></tr>
+<tr><td>Lỗi liên kết (linker error)</td><td>Gọi hàm chưa được định nghĩa.</td><td>Viết <code>mian()</code> thay vì <code>main()</code>.</td></tr>
+<tr><td>Lỗi khi chạy (runtime error)</td><td>Dịch được nhưng chương trình bị dừng đột ngột.</td><td>Chia cho 0, quên <code>&amp;</code> trong <code>scanf</code>.</td></tr>
+<tr><td>Lỗi logic</td><td>Chương trình chạy nhưng cho kết quả sai.</td><td>Dùng công thức sai, điều kiện sai.</td></tr>
+</table>
+<div class="tip"><b>Kinh nghiệm:</b> đọc thông báo lỗi từ <b>lỗi đầu tiên</b>; nhiều lỗi phía sau chỉ là hệ quả. Thông báo lỗi thường chỉ ra dòng ngay sau vị trí thực sự bị thiếu dấu <code>;</code>.</div>
+
+<h2 id="tom-tat">Tóm tắt chương</h2>
+<ul>
+<li>C là ngôn ngữ bậc trung, hiệu năng cao, là nền tảng của hệ điều hành và phần mềm hệ thống.</li>
+<li>Chương trình C đi qua 4 bước: tiền xử lý → biên dịch → hợp dịch → liên kết.</li>
+<li>Mọi chương trình có một hàm <code>main()</code>; mỗi câu lệnh kết thúc bằng <code>;</code>; C phân biệt chữ hoa – thường.</li>
+<li><code>printf</code> để xuất, <code>scanf</code> để nhập (nhớ dấu <code>&amp;</code> trước tên biến).</li>
+</ul>
+<div class="hw"><b>Câu hỏi ôn tập:</b> (1) Nêu 4 giai đoạn biên dịch chương trình C. (2) Vì sao chương trình phải có hàm <code>main</code>? (3) Chỉ ra lỗi trong các tên: <code>2xe</code>, <code>so vu</code>, <code>return</code>. (4) Viết chương trình in họ tên, đơn vị của bản thân trên 2 dòng.</div>
+<div class="pager"><a href="index.html">← Trang chủ</a><a href="chuong2.html">Chương 2 →</a></div></main></div><script>
+document.querySelectorAll('pre > code').forEach(function(el){
+ var src=el.textContent, out='', re=/(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:\\.|[^"\\])*")|('(?:\\.|[^'\\])')|(^[ \t]*#[^\n]*)|\b(int|char|float|double|void|long|short|unsigned|const|if|else|switch|case|default|break|continue|for|while|do|return|sizeof|struct)\b|\b(FILE|NULL|EOF|time_t)\b|\b(\d+\.?\d*f?)\b/gm, last=0, m;
+ function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+ while((m=re.exec(src))){ out+=esc(src.slice(last,m.index));
+  var cls=m[1]?'c':(m[2]||m[3])?'s':m[4]?'p':m[5]?'k':m[6]?'t':'n';
+  out+='<span class="'+cls+'">'+esc(m[0])+'</span>'; last=re.lastIndex; }
+ el.innerHTML=out+esc(src.slice(last));
+});
+</script></body></html>

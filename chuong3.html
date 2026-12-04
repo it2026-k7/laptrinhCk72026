@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 3. Cấu trúc điều khiển – Lập trình C</title><style>
+:root{--navy:#1f3a5f;--blue:#2e6da4;--bg:#f6f7f9;--line:#dde2e8;--ink:#1d2329;--muted:#5b6672}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16.5px}
+header{background:var(--navy);color:#fff;padding:14px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header a{color:#cfe0f3;text-decoration:none;font-size:14px}header a:hover{color:#fff}header .brand{font-weight:600;color:#fff;font-size:15px;margin-right:auto}
+.wrap{display:flex;max-width:1240px;margin:0 auto;gap:28px;padding:24px}
+nav.toc{position:sticky;top:16px;align-self:flex-start;width:250px;flex-shrink:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:14px}
+nav.toc b{display:block;margin-bottom:6px;color:var(--navy)}nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:3px 0}nav.toc a:hover{color:var(--blue)}
+main{flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px 40px 40px}
+h1{color:var(--navy);margin:0 0 4px;font-size:30px}.sub{color:var(--muted);margin:0 0 22px}
+h2{color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:6px;margin-top:38px;font-size:23px}h3{color:var(--blue);margin-top:26px;font-size:18.5px}
+code{font-family:Consolas,"Courier New",monospace;background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#1e2530;color:#e3e8ee;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:14.5px;line-height:1.5}
+pre code{background:none;padding:0;color:inherit;font-size:inherit}
+pre.out{background:#f1f4f1;color:#22412a;border-left:4px solid #5a9e6f;font-family:Consolas,monospace}
+pre.out i{color:#9a5b00;font-style:normal;font-weight:600}
+.k{color:#7cb7ff}.s{color:#e6c07b}.c{color:#7f8c99;font-style:italic}.p{color:#d08ae8}.n{color:#f2a07b}.t{color:#5fd3bc}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:#eaf0f6;color:var(--navy)}
+table.arr td{text-align:center;font-family:Consolas,monospace}
+.note,.tip,.warn,.hw{padding:12px 16px;border-radius:6px;margin:16px 0;border-left:4px solid}
+.note{background:#eef5fc;border-color:var(--blue)}.tip{background:#eef8f0;border-color:#4a9a62}.warn{background:#fdf3e8;border-color:#d9822b}.hw{background:#f4f1fb;border-color:#7a5cc2}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}.flow div{background:#eaf0f6;border:1px solid #c5d3e2;border-radius:6px;padding:8px 12px;text-align:center;font-size:14px}.flow span{color:var(--muted);font-weight:600}
+kbd{border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:.85em;background:#fafafa}
+.pager{display:flex;justify-content:space-between;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}.pager a{color:var(--blue);text-decoration:none;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin:20px 0}
+.card{border:1px solid var(--line);border-radius:8px;padding:18px;text-decoration:none;color:var(--ink);background:#fff;transition:.15s}.card:hover{border-color:var(--blue);box-shadow:0 2px 10px rgba(31,58,95,.12)}
+.card .no{color:var(--blue);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}.card h3{margin:4px 0 8px;color:var(--navy)}.card p{margin:0;color:var(--muted);font-size:14.5px}
+@media(max-width:900px){nav.toc{display:none}main{padding:20px}.wrap{padding:12px}}
+@media print{header,nav.toc,.pager{display:none}main{border:none}}
+</style></head><body>
+<header><span class="brand">LẬP TRÌNH C – Học viện Kỹ thuật và Công nghệ an ninh</span><a href="index.html">Trang chủ</a><a href="chuong1.html">Chương 1</a><a href="chuong2.html">Chương 2</a><a href="chuong3.html">Chương 3</a><a href="chuong4.html">Chương 4</a><a href="chuong5.html">Chương 5</a></header>
+<div class="wrap"><nav class="toc"><b>Nội dung</b><a href="#if">3.1. Câu lệnh if</a><a href="#switch">3.2. Câu lệnh switch ... case</a><a href="#for">3.3. Vòng lặp for</a><a href="#while">3.4. Vòng lặp while</a><a href="#do-while">3.5. Vòng lặp do ... while</a><a href="#break">3.6. break, continue và vòng lặp lồng nhau</a><a href="#tom-tat">Tóm tắt chương</a></nav><main><h1>Chương 3. Cấu trúc điều khiển</h1><p class="sub">if, if-else, else if, switch-case, vòng lặp for, while, do-while, break, continue.</p>
+<p>Theo mặc định, các câu lệnh được thực hiện <b>tuần tự</b> từ trên xuống. Cấu trúc điều khiển cho phép thay đổi thứ tự đó: <b>rẽ nhánh</b> (chọn lệnh để thực hiện theo điều kiện) và <b>lặp</b> (thực hiện một khối lệnh nhiều lần). Mọi thuật toán đều có thể xây dựng từ ba cấu trúc: tuần tự, rẽ nhánh, lặp.</p>
+
+<h2 id="if">3.1. Câu lệnh if</h2>
+<h3>Dạng 1: if (thiếu)</h3>
+<pre><code>if (dieu_kien) {
+    /* cac lenh thuc hien khi dieu_kien DUNG */
+}</code></pre>
+<h3>Dạng 2: if ... else (đủ)</h3>
+<pre><code>if (dieu_kien) {
+    /* khi DUNG */
+} else {
+    /* khi SAI */
+}</code></pre>
+<div class="flow"><div>Điều kiện?</div><span>Đúng →</span><div>Khối lệnh if</div><span>|</span><div>Sai → Khối lệnh else</div></div>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int gioiHan = 60, tocDo;
+
+    printf("Toc do do duoc: ");
+    scanf("%d", &amp;tocDo);
+
+    if (tocDo &gt; gioiHan) {
+        printf("Vi pham, vuot %d km/h\n", tocDo - gioiHan);
+    } else {
+        printf("Khong vi pham\n");
+    }
+    return 0;
+}</code></pre>
+<pre class="out">Toc do do duoc: <i>75</i>
+Vi pham, vuot 15 km/h</pre>
+
+<h3>Dạng 3: if ... else if ... else (nhiều nhánh)</h3>
+<p>Các điều kiện được kiểm tra lần lượt từ trên xuống; gặp điều kiện đúng đầu tiên thì thực hiện khối lệnh tương ứng và <b>bỏ qua toàn bộ phần còn lại</b>.</p>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    float diem;
+    printf("Diem trung binh: ");
+    scanf("%f", &amp;diem);
+
+    if (diem &lt; 0 || diem &gt; 10) {
+        printf("Diem khong hop le\n");
+    } else if (diem &gt;= 8) {
+        printf("Gioi\n");          /* den day chac chan diem &lt;= 10 */
+    } else if (diem &gt;= 6.5) {
+        printf("Kha\n");           /* chac chan 6.5 &lt;= diem &lt; 8 */
+    } else if (diem &gt;= 5) {
+        printf("Trung binh\n");
+    } else {
+        printf("Yeu\n");
+    }
+    return 0;
+}</code></pre>
+<div class="tip">Nhờ tính chất “kiểm tra lần lượt”, nhánh <code>else if (diem &gt;= 6.5)</code> không cần viết thêm <code>&amp;&amp; diem &lt; 8</code>. Hãy sắp xếp điều kiện theo thứ tự hợp lý (từ lớn xuống nhỏ hoặc ngược lại).</div>
+
+<h3>if lồng nhau</h3>
+<p>Một câu lệnh <code>if</code> có thể nằm bên trong khối lệnh của <code>if</code> khác:</p>
+<pre><code>if (coGiayPhep == 1) {
+    if (nongDo == 0) {
+        printf("Cho phep luu thong\n");
+    } else {
+        printf("Vi pham nong do con\n");
+    }
+} else {
+    printf("Vi pham: khong co giay phep lai xe\n");
+}</code></pre>
+
+<h3>Toán tử điều kiện <code>? :</code></h3>
+<p>Viết gọn một câu if-else chỉ để chọn giá trị: <code>bien = (dieu_kien) ? gia_tri_dung : gia_tri_sai;</code></p>
+<pre><code>int lonHon = (a &gt; b) ? a : b;
+printf("%s\n", (tocDo &gt; 60) ? "Vi pham" : "Khong vi pham");</code></pre>
+
+<h3>Lỗi thường gặp với if</h3>
+<table>
+<tr><th>Viết sai</th><th>Hậu quả</th><th>Viết đúng</th></tr>
+<tr><td><code>if (x = 5)</code></td><td>Gán 5 cho x, điều kiện luôn đúng</td><td><code>if (x == 5)</code></td></tr>
+<tr><td><code>if (x &gt; 0);</code> <code>{ ... }</code></td><td>Dấu <code>;</code> kết thúc if; khối lệnh luôn chạy</td><td><code>if (x &gt; 0) { ... }</code></td></tr>
+<tr><td><code>if (6 &lt;= gio &lt; 14)</code></td><td>Không phải cách viết khoảng trong C, cho kết quả sai</td><td><code>if (gio &gt;= 6 &amp;&amp; gio &lt; 14)</code></td></tr>
+<tr><td>Bỏ <code>{ }</code> khi có nhiều lệnh</td><td>Chỉ lệnh đầu tiên thuộc if</td><td>Luôn dùng <code>{ }</code></td></tr>
+</table>
+
+<h2 id="switch">3.2. Câu lệnh switch ... case</h2>
+<p>Dùng khi cần rẽ nhiều nhánh theo <b>giá trị cụ thể</b> của một biểu thức kiểu nguyên hoặc ký tự (int, char). Thường dùng cho menu chức năng.</p>
+<pre><code>switch (bieu_thuc) {
+    case gia_tri_1:
+        cac_lenh;
+        break;
+    case gia_tri_2:
+        cac_lenh;
+        break;
+    default:
+        cac_lenh;   /* khi khong khop gia tri nao */
+}</code></pre>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    char hang;
+    printf("Hang GPLX (A/B/C): ");
+    scanf(" %c", &amp;hang);
+
+    switch (hang) {
+        case 'A':
+        case 'a':                    /* nhieu case dung chung lenh */
+            printf("Xe mo to\n");
+            break;
+        case 'B':
+        case 'b':
+            printf("O to con\n");
+            break;
+        case 'C':
+        case 'c':
+            printf("Xe tai\n");
+            break;
+        default:
+            printf("Hang khong hop le\n");
+    }
+    return 0;
+}</code></pre>
+<div class="warn"><b>Quên <code>break</code></b> là lỗi phổ biến: chương trình sẽ “rơi” xuống thực hiện tiếp các case bên dưới cho đến khi gặp <code>break</code> hoặc hết switch. Đôi khi tính chất này được cố ý tận dụng (như <code>'A'</code> và <code>'a'</code> ở trên).</div>
+<table>
+<tr><th>Tiêu chí</th><th>if ... else if</th><th>switch ... case</th></tr>
+<tr><td>Loại điều kiện</td><td>Bất kỳ: khoảng giá trị, biểu thức logic phức tạp</td><td>So sánh bằng với hằng số nguyên/ký tự</td></tr>
+<tr><td>Số thực, chuỗi</td><td>Được</td><td>Không được</td></tr>
+<tr><td>Phù hợp</td><td>Xếp loại theo điểm, phân loại nồng độ cồn</td><td>Menu chọn chức năng, mã lệnh</td></tr>
+</table>
+
+<h2 id="for">3.3. Vòng lặp for</h2>
+<p>Dùng khi <b>biết trước số lần lặp</b>.</p>
+<pre><code>for (khoi_tao; dieu_kien; buoc_nhay) {
+    than_vong_lap;
+}</code></pre>
+<p>Trình tự thực hiện: (1) chạy <code>khoi_tao</code> một lần; (2) kiểm tra <code>dieu_kien</code>, nếu sai thì thoát; (3) thực hiện thân vòng lặp; (4) thực hiện <code>buoc_nhay</code>, quay lại bước 2.</p>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int n, i, soVu, tong = 0;
+
+    printf("So ngay: ");
+    scanf("%d", &amp;n);
+    for (i = 1; i &lt;= n; i++) {
+        printf("So vu ngay %d: ", i);
+        scanf("%d", &amp;soVu);
+        tong += soVu;               /* cong don */
+    }
+    printf("Tong: %d vu, trung binh %.2f vu/ngay\n", tong, (float)tong / n);
+    return 0;
+}</code></pre>
+<pre class="out">So ngay: <i>3</i>
+So vu ngay 1: <i>4</i>
+So vu ngay 2: <i>7</i>
+So vu ngay 3: <i>2</i>
+Tong: 13 vu, trung binh 4.33 vu/ngay</pre>
+<p>Các biến thể: đếm ngược <code>for (i = 10; i &gt;= 1; i--)</code>; bước nhảy 2 <code>for (i = 0; i &lt;= 100; i += 2)</code>.</p>
+<h3>Mẫu thuật toán thường dùng trong vòng lặp</h3>
+<ul>
+<li><b>Cộng dồn:</b> khởi tạo <code>tong = 0</code>, trong vòng lặp <code>tong += x</code>.</li>
+<li><b>Đếm:</b> khởi tạo <code>dem = 0</code>, trong vòng lặp <code>if (đk) dem++</code>.</li>
+<li><b>Tìm lớn nhất:</b> khởi tạo <code>max</code> bằng phần tử đầu (hoặc giá trị rất nhỏ), trong vòng lặp <code>if (x &gt; max) max = x</code>.</li>
+</ul>
+
+<h2 id="while">3.4. Vòng lặp while</h2>
+<p>Dùng khi <b>không biết trước số lần lặp</b>, lặp chừng nào điều kiện còn đúng. Điều kiện được kiểm tra <b>trước</b> mỗi lần lặp, nên thân vòng lặp có thể không chạy lần nào.</p>
+<pre><code>while (dieu_kien) {
+    than_vong_lap;    /* phai co lenh lam dieu_kien tien toi SAI */
+}</code></pre>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int ma = 371900, tong = 0;
+    while (ma &gt; 0) {
+        tong += ma % 10;   /* lay chu so cuoi */
+        ma = ma / 10;      /* bo chu so cuoi  */
+    }
+    printf("Tong cac chu so: %d\n", tong);
+    return 0;
+}</code></pre>
+<pre class="out">Tong cac chu so: 20</pre>
+
+<h2 id="do-while">3.5. Vòng lặp do ... while</h2>
+<p>Thân vòng lặp chạy trước, điều kiện kiểm tra <b>sau</b> — do đó luôn chạy <b>ít nhất một lần</b>. Rất phù hợp với việc nhập dữ liệu có kiểm tra và hiển thị menu. Lưu ý dấu <code>;</code> sau <code>while (...)</code>.</p>
+<pre><code>do {
+    than_vong_lap;
+} while (dieu_kien);</code></pre>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int gio;
+    do {
+        printf("Nhap gio (0-23): ");
+        scanf("%d", &amp;gio);
+        if (gio &lt; 0 || gio &gt; 23) {
+            printf("Khong hop le, nhap lai!\n");
+        }
+    } while (gio &lt; 0 || gio &gt; 23);
+    printf("Gio hop le: %d\n", gio);
+    return 0;
+}</code></pre>
+<pre class="out">Nhap gio (0-23): <i>25</i>
+Khong hop le, nhap lai!
+Nhap gio (0-23): <i>15</i>
+Gio hop le: 15</pre>
+
+<h3>So sánh ba loại vòng lặp</h3>
+<table>
+<tr><th></th><th>for</th><th>while</th><th>do ... while</th></tr>
+<tr><td>Kiểm tra điều kiện</td><td>Trước</td><td>Trước</td><td>Sau</td></tr>
+<tr><td>Số lần chạy tối thiểu</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>Dùng khi</td><td>Biết trước số lần lặp</td><td>Lặp đến khi gặp điều kiện dừng</td><td>Cần làm ít nhất một lần: nhập liệu, menu</td></tr>
+<tr><td>Ví dụ trong bài tập</td><td>Bài 11, 12</td><td>Bài 13</td><td>Bài 14, 15</td></tr>
+</table>
+
+<h2 id="break">3.6. break, continue và vòng lặp lồng nhau</h2>
+<ul>
+<li><code>break</code>: thoát ngay khỏi vòng lặp (hoặc switch) gần nhất.</li>
+<li><code>continue</code>: bỏ qua phần còn lại của lần lặp hiện tại, chuyển sang lần lặp kế tiếp.</li>
+</ul>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int i, tocDo[6] = {75, 92, 80, 101, 68, 85};
+
+    for (i = 0; i &lt; 6; i++) {
+        if (tocDo[i] &lt;= 80) continue;        /* bo qua xe khong vi pham */
+        printf("Xe %d vi pham: %d km/h\n", i + 1, tocDo[i]);
+        if (tocDo[i] &gt; 100) {
+            printf("Phat hien xe chay tren 100 km/h, dung kiem tra!\n");
+            break;
+        }
+    }
+    return 0;
+}</code></pre>
+<pre class="out">Xe 2 vi pham: 92 km/h
+Xe 4 vi pham: 101 km/h
+Phat hien xe chay tren 100 km/h, dung kiem tra!</pre>
+<p><b>Vòng lặp lồng nhau:</b> vòng lặp trong chạy hết một lượt cho mỗi lần lặp của vòng ngoài. Ví dụ in bảng lịch trực 3 tổ × 7 ngày:</p>
+<pre><code>for (to = 1; to &lt;= 3; to++) {
+    printf("To %d:", to);
+    for (ngay = 1; ngay &lt;= 7; ngay++) {
+        printf(" N%d", ngay);
+    }
+    printf("\n");
+}</code></pre>
+<div class="warn"><b>Vòng lặp vô hạn</b> xảy ra khi điều kiện không bao giờ sai, ví dụ quên tăng biến đếm: <code>while (i &lt; 10) { printf("%d", i); }</code>. Nhấn <kbd>Ctrl</kbd>+<kbd>C</kbd> để dừng chương trình.</div>
+
+<h2 id="tom-tat">Tóm tắt chương</h2>
+<ul>
+<li><code>if</code>, <code>if-else</code>, <code>else if</code>: rẽ nhánh theo điều kiện bất kỳ; <code>switch</code>: rẽ nhánh theo giá trị nguyên/ký tự, nhớ <code>break</code>.</li>
+<li><code>for</code>: biết trước số lần lặp; <code>while</code>: kiểm tra trước; <code>do-while</code>: chạy ít nhất 1 lần.</li>
+<li>Ba mẫu thuật toán cơ bản: cộng dồn, đếm, tìm lớn nhất/nhỏ nhất.</li>
+</ul>
+<div class="hw"><b>Bài tập tương ứng:</b> Bài 6–10 (if), Bài 11–12 (for), Bài 13 (while), Bài 14 (do-while), Bài 15 (switch).</div>
+<div class="pager"><a href="chuong2.html">← Chương 2</a><a href="chuong4.html">Chương 4 →</a></div></main></div><script>
+document.querySelectorAll('pre > code').forEach(function(el){
+ var src=el.textContent, out='', re=/(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:\\.|[^"\\])*")|('(?:\\.|[^'\\])')|(^[ \t]*#[^\n]*)|\b(int|char|float|double|void|long|short|unsigned|const|if|else|switch|case|default|break|continue|for|while|do|return|sizeof|struct)\b|\b(FILE|NULL|EOF|time_t)\b|\b(\d+\.?\d*f?)\b/gm, last=0, m;
+ function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+ while((m=re.exec(src))){ out+=esc(src.slice(last,m.index));
+  var cls=m[1]?'c':(m[2]||m[3])?'s':m[4]?'p':m[5]?'k':m[6]?'t':'n';
+  out+='<span class="'+cls+'">'+esc(m[0])+'</span>'; last=re.lastIndex; }
+ el.innerHTML=out+esc(src.slice(last));
+});
+</script></body></html>

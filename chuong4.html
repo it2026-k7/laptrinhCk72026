@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 4. Mảng và hàm – Lập trình C</title><style>
+:root{--navy:#1f3a5f;--blue:#2e6da4;--bg:#f6f7f9;--line:#dde2e8;--ink:#1d2329;--muted:#5b6672}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16.5px}
+header{background:var(--navy);color:#fff;padding:14px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header a{color:#cfe0f3;text-decoration:none;font-size:14px}header a:hover{color:#fff}header .brand{font-weight:600;color:#fff;font-size:15px;margin-right:auto}
+.wrap{display:flex;max-width:1240px;margin:0 auto;gap:28px;padding:24px}
+nav.toc{position:sticky;top:16px;align-self:flex-start;width:250px;flex-shrink:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:14px}
+nav.toc b{display:block;margin-bottom:6px;color:var(--navy)}nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:3px 0}nav.toc a:hover{color:var(--blue)}
+main{flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px 40px 40px}
+h1{color:var(--navy);margin:0 0 4px;font-size:30px}.sub{color:var(--muted);margin:0 0 22px}
+h2{color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:6px;margin-top:38px;font-size:23px}h3{color:var(--blue);margin-top:26px;font-size:18.5px}
+code{font-family:Consolas,"Courier New",monospace;background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#1e2530;color:#e3e8ee;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:14.5px;line-height:1.5}
+pre code{background:none;padding:0;color:inherit;font-size:inherit}
+pre.out{background:#f1f4f1;color:#22412a;border-left:4px solid #5a9e6f;font-family:Consolas,monospace}
+pre.out i{color:#9a5b00;font-style:normal;font-weight:600}
+.k{color:#7cb7ff}.s{color:#e6c07b}.c{color:#7f8c99;font-style:italic}.p{color:#d08ae8}.n{color:#f2a07b}.t{color:#5fd3bc}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:#eaf0f6;color:var(--navy)}
+table.arr td{text-align:center;font-family:Consolas,monospace}
+.note,.tip,.warn,.hw{padding:12px 16px;border-radius:6px;margin:16px 0;border-left:4px solid}
+.note{background:#eef5fc;border-color:var(--blue)}.tip{background:#eef8f0;border-color:#4a9a62}.warn{background:#fdf3e8;border-color:#d9822b}.hw{background:#f4f1fb;border-color:#7a5cc2}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}.flow div{background:#eaf0f6;border:1px solid #c5d3e2;border-radius:6px;padding:8px 12px;text-align:center;font-size:14px}.flow span{color:var(--muted);font-weight:600}
+kbd{border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:.85em;background:#fafafa}
+.pager{display:flex;justify-content:space-between;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}.pager a{color:var(--blue);text-decoration:none;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin:20px 0}
+.card{border:1px solid var(--line);border-radius:8px;padding:18px;text-decoration:none;color:var(--ink);background:#fff;transition:.15s}.card:hover{border-color:var(--blue);box-shadow:0 2px 10px rgba(31,58,95,.12)}
+.card .no{color:var(--blue);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}.card h3{margin:4px 0 8px;color:var(--navy)}.card p{margin:0;color:var(--muted);font-size:14.5px}
+@media(max-width:900px){nav.toc{display:none}main{padding:20px}.wrap{padding:12px}}
+@media print{header,nav.toc,.pager{display:none}main{border:none}}
+</style></head><body>
+<header><span class="brand">LẬP TRÌNH C – Học viện Kỹ thuật và Công nghệ an ninh</span><a href="index.html">Trang chủ</a><a href="chuong1.html">Chương 1</a><a href="chuong2.html">Chương 2</a><a href="chuong3.html">Chương 3</a><a href="chuong4.html">Chương 4</a><a href="chuong5.html">Chương 5</a></header>
+<div class="wrap"><nav class="toc"><b>Nội dung</b><a href="#mang">4.1. Mảng một chiều</a><a href="#mang2">4.2. Mảng hai chiều</a><a href="#ham">4.3. Hàm</a><a href="#truyen-tham-so">4.4. Truyền tham số cho hàm</a><a href="#de-quy">4.5. Hàm đệ quy (giới thiệu)</a><a href="#tom-tat">Tóm tắt chương</a></nav><main><h1>Chương 4. Mảng và hàm</h1><p class="sub">Mảng một chiều, hai chiều, sắp xếp, tìm kiếm; xây dựng hàm, truyền tham trị, truyền địa chỉ, đệ quy.</p>
+<h2 id="mang">4.1. Mảng một chiều</h2>
+<p>Giả sử cần lưu số vụ vi phạm của 12 tháng. Khai báo 12 biến <code>t1, t2, ..., t12</code> rất bất tiện và không thể duyệt bằng vòng lặp. <b>Mảng</b> là tập hợp nhiều phần tử <b>cùng kiểu</b>, nằm <b>liên tiếp</b> trong bộ nhớ, dùng chung một tên và phân biệt nhau bằng <b>chỉ số</b>.</p>
+<h3>Khai báo và khởi tạo</h3>
+<pre><code>kieu ten_mang[so_phan_tu];
+
+int viPham[12];                         /* 12 so nguyen */
+float diem[50];                         /* toi da 50 diem */
+int ds[6] = {10234, 20511, 33890, 45012, 50777, 61208};
+int dem[5] = {0};                       /* tat ca phan tu bang 0 */
+int a[] = {3, 7, 2};                    /* tu suy ra kich thuoc 3 */</code></pre>
+<p>Hình dung mảng <code>int a[5] = {15, 12, 18, 20, 9};</code> trong bộ nhớ:</p>
+<table class="arr">
+<tr><th>Chỉ số</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+<tr><th>Giá trị</th><td>15</td><td>12</td><td>18</td><td>20</td><td>9</td></tr>
+<tr><th>Truy cập</th><td>a[0]</td><td>a[1]</td><td>a[2]</td><td>a[3]</td><td>a[4]</td></tr>
+</table>
+<div class="warn"><b>Chỉ số bắt đầu từ 0</b> và kết thúc ở <code>n - 1</code>. Truy cập <code>a[5]</code> với mảng 5 phần tử là <b>truy cập ngoài mảng</b>: C không báo lỗi mà đọc/ghi vào vùng nhớ khác — nguyên nhân của lỗi tràn bộ đệm (buffer overflow), một trong những lỗ hổng bảo mật nghiêm trọng nhất.</div>
+
+<h3>Nhập, xuất, duyệt mảng</h3>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int a[100];
+    int n, i;
+
+    printf("So phan tu: ");
+    scanf("%d", &amp;n);
+    for (i = 0; i &lt; n; i++) {          /* nhap */
+        printf("a[%d] = ", i);
+        scanf("%d", &amp;a[i]);
+    }
+    printf("Mang vua nhap:");
+    for (i = 0; i &lt; n; i++) {          /* xuat */
+        printf(" %d", a[i]);
+    }
+    printf("\n");
+    return 0;
+}</code></pre>
+<p>Kỹ thuật thường dùng: khai báo mảng với kích thước tối đa (ví dụ 100), dùng biến <code>n</code> lưu số phần tử thực tế.</p>
+
+<h3>Các thuật toán cơ bản trên mảng</h3>
+<p><b>a) Tổng, trung bình, lớn nhất, nhỏ nhất</b> — lưu <i>chỉ số</i> của phần tử lớn nhất thay vì giá trị để biết được vị trí (tháng nào):</p>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int a[12] = {15, 12, 18, 20, 9, 14, 22, 17, 11, 13, 19, 16};
+    int i, tong = 0, iMax = 0;
+
+    for (i = 0; i &lt; 12; i++) {
+        tong += a[i];
+        if (a[i] &gt; a[iMax]) iMax = i;
+    }
+    printf("Tong: %d, TB: %.2f\n", tong, tong / 12.0);
+    printf("Cao nhat: thang %d (%d vu)\n", iMax + 1, a[iMax]);
+    return 0;
+}</code></pre>
+<pre class="out">Tong: 186, TB: 15.50
+Cao nhat: thang 7 (22 vu)</pre>
+
+<p><b>b) Tìm kiếm tuần tự</b> — duyệt từng phần tử, so sánh với giá trị cần tìm:</p>
+<pre><code>viTri = -1;                    /* -1: chua tim thay */
+for (i = 0; i &lt; n; i++) {
+    if (ds[i] == ma) {
+        viTri = i;
+        break;                 /* tim thay thi dung */
+    }
+}
+if (viTri == -1) printf("Khong co trong danh sach\n");</code></pre>
+
+<p><b>c) Sắp xếp nổi bọt (bubble sort)</b> — so sánh từng cặp phần tử kề nhau, đổi chỗ nếu sai thứ tự. Sau mỗi lượt, phần tử lớn nhất (với sắp xếp tăng dần) “nổi” về cuối mảng.</p>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int a[5] = {42, 47, 38, 50, 45};
+    int n = 5, i, j, tam;
+
+    for (i = 0; i &lt; n - 1; i++) {
+        for (j = 0; j &lt; n - 1 - i; j++) {
+            if (a[j] &lt; a[j + 1]) {     /* &lt; : giam dan ; &gt; : tang dan */
+                tam = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = tam;
+            }
+        }
+    }
+    for (i = 0; i &lt; n; i++) printf("%d ", a[i]);
+    printf("\n");
+    return 0;
+}</code></pre>
+<pre class="out">50 47 45 42 38</pre>
+<table>
+<tr><th>Lượt</th><th>Mảng sau lượt</th><th>Giải thích</th></tr>
+<tr><td>Ban đầu</td><td>42 47 38 50 45</td><td></td></tr>
+<tr><td>i = 0</td><td>47 42 50 45 <b>38</b></td><td>38 (nhỏ nhất) chìm về cuối</td></tr>
+<tr><td>i = 1</td><td>47 50 45 <b>42 38</b></td><td></td></tr>
+<tr><td>i = 2</td><td>50 47 <b>45 42 38</b></td><td></td></tr>
+<tr><td>i = 3</td><td><b>50 47 45 42 38</b></td><td>Hoàn tất</td></tr>
+</table>
+
+<h2 id="mang2">4.2. Mảng hai chiều</h2>
+<p>Mảng hai chiều là bảng gồm các hàng và cột, phù hợp để lưu dữ liệu dạng bảng thống kê: số vụ việc theo <i>phường</i> (hàng) và <i>loại vụ việc</i> (cột).</p>
+<pre><code>int a[4][3];              /* 4 hang, 3 cot */
+int b[2][3] = { {3, 5, 2},
+                {1, 4, 6} };
+/* truy cap: a[i][j] - hang i, cot j */</code></pre>
+<table class="arr">
+<tr><th></th><th>Cột 0: Tai nạn GT</th><th>Cột 1: Trộm cắp</th><th>Cột 2: Gây rối</th></tr>
+<tr><th>Hàng 0: Phường 1</th><td>a[0][0] = 3</td><td>a[0][1] = 5</td><td>a[0][2] = 2</td></tr>
+<tr><th>Hàng 1: Phường 2</th><td>a[1][0] = 1</td><td>a[1][1] = 4</td><td>a[1][2] = 6</td></tr>
+</table>
+<p>Duyệt mảng hai chiều bằng hai vòng lặp lồng nhau:</p>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int a[2][3] = { {3, 5, 2}, {1, 4, 6} };
+    int i, j, tong;
+
+    for (i = 0; i &lt; 2; i++) {          /* tong theo hang */
+        tong = 0;
+        for (j = 0; j &lt; 3; j++) tong += a[i][j];
+        printf("Phuong %d: %d vu\n", i + 1, tong);
+    }
+    for (j = 0; j &lt; 3; j++) {          /* tong theo cot */
+        tong = 0;
+        for (i = 0; i &lt; 2; i++) tong += a[i][j];
+        printf("Loai %d: %d vu\n", j + 1, tong);
+    }
+    return 0;
+}</code></pre>
+<pre class="out">Phuong 1: 10 vu
+Phuong 2: 11 vu
+Loai 1: 4 vu
+Loai 2: 9 vu
+Loai 3: 8 vu</pre>
+
+<h2 id="ham">4.3. Hàm</h2>
+<p><b>Hàm</b> là một đoạn chương trình được đặt tên, thực hiện một nhiệm vụ cụ thể, có thể được gọi nhiều lần. Ta đã dùng các hàm thư viện như <code>printf</code>, <code>scanf</code>, <code>strlen</code>; nay ta tự xây dựng hàm.</p>
+<p>Lợi ích: <b>chia nhỏ</b> bài toán lớn; <b>tái sử dụng</b> mã, tránh viết lặp; dễ <b>kiểm thử, sửa lỗi</b>; nhiều người cùng phát triển.</p>
+<h3>Cấu trúc hàm</h3>
+<pre><code>kieu_tra_ve ten_ham(danh_sach_tham_so) {
+    cac_lenh;
+    return gia_tri;      /* khong can neu kieu_tra_ve la void */
+}</code></pre>
+<ul>
+<li><b>Kiểu trả về:</b> kiểu của kết quả (<code>int</code>, <code>float</code>, <code>char</code>…) hoặc <code>void</code> nếu không trả về gì.</li>
+<li><b>Tham số (hình thức):</b> các biến nhận dữ liệu đầu vào khi hàm được gọi.</li>
+<li><b>return:</b> kết thúc hàm và trả kết quả về nơi gọi.</li>
+</ul>
+<h3>Nguyên mẫu hàm (prototype)</h3>
+<p>Trình biên dịch đọc từ trên xuống, nên hàm phải được biết trước khi gọi. Có hai cách: định nghĩa hàm phía trên <code>main</code>, hoặc khai báo <b>nguyên mẫu</b> phía trên và định nghĩa phía dưới (cách được khuyến khích):</p>
+<pre><code>#include &lt;stdio.h&gt;
+
+float tinhVanToc(float quangDuong, float thoiGianPhut);   /* nguyen mau */
+int kiemTraViPham(float vanToc, float gioiHan);
+
+int main() {
+    float v = tinhVanToc(20, 12);          /* goi ham, 20 va 12 la doi so */
+    printf("Van toc: %.1f km/h\n", v);
+    if (kiemTraViPham(v, 90)) {
+        printf("Vi pham toc do\n");
+    }
+    return 0;
+}
+
+float tinhVanToc(float quangDuong, float thoiGianPhut) {
+    return quangDuong / (thoiGianPhut / 60);
+}
+
+int kiemTraViPham(float vanToc, float gioiHan) {
+    return vanToc &gt; gioiHan;      /* 1 neu dung, 0 neu sai */
+}</code></pre>
+<pre class="out">Van toc: 100.0 km/h
+Vi pham toc do</pre>
+
+<h3>Hàm void – không trả về giá trị</h3>
+<pre><code>void inTieuDe(char tieuDe[]) {
+    printf("==============================\n");
+    printf("  %s\n", tieuDe);
+    printf("==============================\n");
+}
+/* goi: inTieuDe("BAO CAO TUAN TRA"); */</code></pre>
+
+<h3>Phạm vi của biến</h3>
+<ul>
+<li><b>Biến cục bộ:</b> khai báo trong một hàm (hoặc khối <code>{ }</code>), chỉ dùng được trong hàm đó, bị hủy khi hàm kết thúc. Hai hàm khác nhau có thể dùng biến trùng tên mà không ảnh hưởng nhau.</li>
+<li><b>Biến toàn cục:</b> khai báo ngoài mọi hàm, mọi hàm đều dùng được. Hạn chế dùng vì khó kiểm soát.</li>
+</ul>
+
+<h2 id="truyen-tham-so">4.4. Truyền tham số cho hàm</h2>
+<h3>Truyền tham trị (mặc định)</h3>
+<p>Hàm nhận một <b>bản sao</b> giá trị của đối số. Mọi thay đổi trên tham số bên trong hàm <b>không ảnh hưởng</b> đến biến gốc.</p>
+<pre><code>#include &lt;stdio.h&gt;
+
+void doiCaSai(int x, int y) {
+    int tam = x;  x = y;  y = tam;     /* chi doi tren ban sao */
+}
+
+void doiCaDung(int *x, int *y) {
+    int tam = *x;  *x = *y;  *y = tam; /* doi tren bien goc qua dia chi */
+}
+
+int main() {
+    int a = 5, b = 8;
+    doiCaSai(a, b);
+    printf("Truyen tham tri : a = %d, b = %d\n", a, b);
+    doiCaDung(&amp;a, &amp;b);
+    printf("Truyen dia chi  : a = %d, b = %d\n", a, b);
+    return 0;
+}</code></pre>
+<pre class="out">Truyen tham tri : a = 5, b = 8
+Truyen dia chi  : a = 8, b = 5</pre>
+<h3>Truyền địa chỉ (con trỏ)</h3>
+<p>Muốn hàm thay đổi được biến gốc, ta truyền <b>địa chỉ</b> của biến (<code>&amp;a</code>) và tham số khai báo là <b>con trỏ</b> (<code>int *x</code>); trong hàm dùng <code>*x</code> để truy cập biến gốc. Đây cũng là lý do <code>scanf</code> cần <code>&amp;</code>: hàm phải ghi giá trị vào biến của ta. (Chi tiết về con trỏ ở Chương 5.)</p>
+
+<h3>Truyền mảng vào hàm</h3>
+<p>Khi truyền mảng, thực chất là truyền <b>địa chỉ phần tử đầu tiên</b>, nên hàm thao tác trực tiếp trên mảng gốc. Luôn truyền kèm số phần tử:</p>
+<pre><code>#include &lt;stdio.h&gt;
+
+int demViPham(int tocDo[], int n, int gioiHan) {
+    int i, dem = 0;
+    for (i = 0; i &lt; n; i++) {
+        if (tocDo[i] &gt; gioiHan) dem++;
+    }
+    return dem;
+}
+
+int main() {
+    int tocDo[6] = {75, 92, 80, 101, 68, 85};
+    printf("So xe vi pham: %d\n", demViPham(tocDo, 6, 80));
+    return 0;
+}</code></pre>
+<pre class="out">So xe vi pham: 3</pre>
+
+<h2 id="de-quy">4.5. Hàm đệ quy (giới thiệu)</h2>
+<p>Hàm <b>đệ quy</b> là hàm tự gọi lại chính nó với bài toán nhỏ hơn. Mỗi hàm đệ quy cần: <b>điều kiện dừng</b> và <b>bước đệ quy</b>.</p>
+<pre><code>int tongChuSo(int n) {
+    if (n == 0) return 0;               /* dieu kien dung */
+    return n % 10 + tongChuSo(n / 10);  /* buoc de quy   */
+}
+/* tongChuSo(371900) = 0 + tongChuSo(37190) = ... = 20 */</code></pre>
+<div class="warn">Thiếu điều kiện dừng, hàm đệ quy gọi mãi đến khi tràn bộ nhớ ngăn xếp (stack overflow) và chương trình bị dừng.</div>
+
+<h2 id="tom-tat">Tóm tắt chương</h2>
+<ul>
+<li>Mảng lưu nhiều phần tử cùng kiểu; chỉ số từ 0 đến n−1; không truy cập ngoài mảng.</li>
+<li>Thuật toán cơ bản: tổng/max/min, tìm kiếm tuần tự, sắp xếp nổi bọt; mảng 2 chiều duyệt bằng 2 vòng lặp lồng.</li>
+<li>Hàm gồm kiểu trả về, tên, tham số, thân hàm; khai báo nguyên mẫu trước <code>main</code>.</li>
+<li>Truyền tham trị không đổi biến gốc; muốn đổi phải truyền địa chỉ. Mảng luôn được truyền theo địa chỉ.</li>
+</ul>
+<div class="hw"><b>Bài tập tương ứng:</b> Bài 16–20 (hàm), Bài 21–25 (mảng).</div>
+<div class="pager"><a href="chuong3.html">← Chương 3</a><a href="chuong5.html">Chương 5 →</a></div></main></div><script>
+document.querySelectorAll('pre > code').forEach(function(el){
+ var src=el.textContent, out='', re=/(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:\\.|[^"\\])*")|('(?:\\.|[^'\\])')|(^[ \t]*#[^\n]*)|\b(int|char|float|double|void|long|short|unsigned|const|if|else|switch|case|default|break|continue|for|while|do|return|sizeof|struct)\b|\b(FILE|NULL|EOF|time_t)\b|\b(\d+\.?\d*f?)\b/gm, last=0, m;
+ function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+ while((m=re.exec(src))){ out+=esc(src.slice(last,m.index));
+  var cls=m[1]?'c':(m[2]||m[3])?'s':m[4]?'p':m[5]?'k':m[6]?'t':'n';
+  out+='<span class="'+cls+'">'+esc(m[0])+'</span>'; last=re.lastIndex; }
+ el.innerHTML=out+esc(src.slice(last));
+});
+</script></body></html>

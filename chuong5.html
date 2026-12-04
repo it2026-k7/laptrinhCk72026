@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 5. Con trỏ, xử lý chuỗi và tệp – Lập trình C</title><style>
+:root{--navy:#1f3a5f;--blue:#2e6da4;--bg:#f6f7f9;--line:#dde2e8;--ink:#1d2329;--muted:#5b6672}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16.5px}
+header{background:var(--navy);color:#fff;padding:14px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header a{color:#cfe0f3;text-decoration:none;font-size:14px}header a:hover{color:#fff}header .brand{font-weight:600;color:#fff;font-size:15px;margin-right:auto}
+.wrap{display:flex;max-width:1240px;margin:0 auto;gap:28px;padding:24px}
+nav.toc{position:sticky;top:16px;align-self:flex-start;width:250px;flex-shrink:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:14px}
+nav.toc b{display:block;margin-bottom:6px;color:var(--navy)}nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:3px 0}nav.toc a:hover{color:var(--blue)}
+main{flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px 40px 40px}
+h1{color:var(--navy);margin:0 0 4px;font-size:30px}.sub{color:var(--muted);margin:0 0 22px}
+h2{color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:6px;margin-top:38px;font-size:23px}h3{color:var(--blue);margin-top:26px;font-size:18.5px}
+code{font-family:Consolas,"Courier New",monospace;background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#1e2530;color:#e3e8ee;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:14.5px;line-height:1.5}
+pre code{background:none;padding:0;color:inherit;font-size:inherit}
+pre.out{background:#f1f4f1;color:#22412a;border-left:4px solid #5a9e6f;font-family:Consolas,monospace}
+pre.out i{color:#9a5b00;font-style:normal;font-weight:600}
+.k{color:#7cb7ff}.s{color:#e6c07b}.c{color:#7f8c99;font-style:italic}.p{color:#d08ae8}.n{color:#f2a07b}.t{color:#5fd3bc}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:#eaf0f6;color:var(--navy)}
+table.arr td{text-align:center;font-family:Consolas,monospace}
+.note,.tip,.warn,.hw{padding:12px 16px;border-radius:6px;margin:16px 0;border-left:4px solid}
+.note{background:#eef5fc;border-color:var(--blue)}.tip{background:#eef8f0;border-color:#4a9a62}.warn{background:#fdf3e8;border-color:#d9822b}.hw{background:#f4f1fb;border-color:#7a5cc2}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}.flow div{background:#eaf0f6;border:1px solid #c5d3e2;border-radius:6px;padding:8px 12px;text-align:center;font-size:14px}.flow span{color:var(--muted);font-weight:600}
+kbd{border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:.85em;background:#fafafa}
+.pager{display:flex;justify-content:space-between;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}.pager a{color:var(--blue);text-decoration:none;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin:20px 0}
+.card{border:1px solid var(--line);border-radius:8px;padding:18px;text-decoration:none;color:var(--ink);background:#fff;transition:.15s}.card:hover{border-color:var(--blue);box-shadow:0 2px 10px rgba(31,58,95,.12)}
+.card .no{color:var(--blue);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}.card h3{margin:4px 0 8px;color:var(--navy)}.card p{margin:0;color:var(--muted);font-size:14.5px}
+@media(max-width:900px){nav.toc{display:none}main{padding:20px}.wrap{padding:12px}}
+@media print{header,nav.toc,.pager{display:none}main{border:none}}
+</style></head><body>
+<header><span class="brand">LẬP TRÌNH C – Học viện Kỹ thuật và Công nghệ an ninh</span><a href="index.html">Trang chủ</a><a href="chuong1.html">Chương 1</a><a href="chuong2.html">Chương 2</a><a href="chuong3.html">Chương 3</a><a href="chuong4.html">Chương 4</a><a href="chuong5.html">Chương 5</a></header>
+<div class="wrap"><nav class="toc"><b>Nội dung</b><a href="#con-tro">5.1. Con trỏ</a><a href="#chuoi">5.2. Chuỗi ký tự</a><a href="#tep">5.3. Xử lý tệp (file)</a><a href="#tom-tat">Tóm tắt chương</a></nav><main><h1>Chương 5. Con trỏ, xử lý chuỗi và tệp</h1><p class="sub">Con trỏ, chuỗi ký tự và thư viện string.h, ctype.h; đọc, ghi tệp văn bản.</p>
+<h2 id="con-tro">5.1. Con trỏ</h2>
+<h3>Địa chỉ bộ nhớ</h3>
+<p>Bộ nhớ máy tính gồm các ô nhớ, mỗi ô 1 byte và có một <b>địa chỉ</b> (số thứ tự). Khi khai báo <code>int a = 5;</code>, máy cấp cho <code>a</code> 4 byte liên tiếp; địa chỉ của byte đầu tiên là địa chỉ của <code>a</code>, lấy bằng toán tử <code>&amp;a</code>.</p>
+<h3>Khái niệm con trỏ</h3>
+<p><b>Con trỏ</b> là biến dùng để lưu <b>địa chỉ</b> của một biến khác. Hai toán tử quan trọng:</p>
+<table>
+<tr><th>Toán tử</th><th>Tên</th><th>Ý nghĩa</th></tr>
+<tr><td><code>&amp;x</code></td><td>Lấy địa chỉ</td><td>Cho biết địa chỉ của biến x</td></tr>
+<tr><td><code>*p</code></td><td>Giải tham chiếu</td><td>Truy cập giá trị tại địa chỉ mà p đang trỏ tới</td></tr>
+</table>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int soVu = 25;
+    int *p;               /* p la con tro tro toi so nguyen */
+
+    p = &amp;soVu;            /* p luu dia chi cua soVu */
+    printf("Gia tri soVu    : %d\n", soVu);
+    printf("Dia chi soVu    : %p\n", (void *)&amp;soVu);
+    printf("Gia tri cua p   : %p\n", (void *)p);
+    printf("Gia tri tai *p  : %d\n", *p);
+
+    *p = 30;              /* thay doi soVu thong qua con tro */
+    printf("soVu sau khi sua: %d\n", soVu);
+    return 0;
+}</code></pre>
+<pre class="out">Gia tri soVu    : 25
+Dia chi soVu    : 0x7ffd5e8c (dia chi cu the thay doi moi lan chay)
+Gia tri cua p   : 0x7ffd5e8c
+Gia tri tai *p  : 25
+soVu sau khi sua: 30</pre>
+<div class="flow"><div><b>p</b><br><small>giá trị: 0x7ffd5e8c</small></div><span>trỏ tới →</span><div><b>soVu</b> (địa chỉ 0x7ffd5e8c)<br><small>giá trị: 25</small></div></div>
+<h3>Lưu ý khi dùng con trỏ</h3>
+<ul>
+<li>Con trỏ phải trỏ tới vùng nhớ hợp lệ trước khi dùng <code>*p</code>. Con trỏ chưa khởi tạo chứa địa chỉ rác — ghi vào đó có thể làm treo chương trình.</li>
+<li>Khi chưa có địa chỉ để trỏ, gán <code>p = NULL;</code> và kiểm tra <code>if (p != NULL)</code> trước khi dùng. Ta sẽ gặp lại <code>NULL</code> ở hàm <code>fopen</code>, <code>strstr</code>.</li>
+<li>Kiểu con trỏ phải khớp kiểu biến: <code>int *</code> trỏ tới <code>int</code>, <code>char *</code> trỏ tới <code>char</code>.</li>
+</ul>
+
+<h3>Con trỏ và hàm</h3>
+<p>Như đã thấy ở Chương 4, truyền con trỏ vào hàm cho phép hàm thay đổi biến của nơi gọi, hoặc “trả về” nhiều kết quả cùng lúc:</p>
+<pre><code>#include &lt;stdio.h&gt;
+
+void doiPhutGiay(int tongGiay, int *phut, int *giay) {
+    *phut = tongGiay / 60;
+    *giay = tongGiay % 60;
+}
+
+int main() {
+    int p, g;
+    doiPhutGiay(437, &amp;p, &amp;g);
+    printf("437 giay = %d phut %d giay\n", p, g);
+    return 0;
+}</code></pre>
+<pre class="out">437 giay = 7 phut 17 giay</pre>
+
+<h3>Con trỏ và mảng</h3>
+<p>Tên mảng chính là địa chỉ phần tử đầu tiên: <code>a</code> tương đương <code>&amp;a[0]</code>. Cộng con trỏ với số nguyên <code>k</code> sẽ dịch đi <code>k</code> <i>phần tử</i> (không phải k byte): <code>*(a + i)</code> tương đương <code>a[i]</code>.</p>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int a[4] = {10, 20, 30, 40};
+    int *p = a;                 /* p tro toi a[0] */
+    int i;
+
+    for (i = 0; i &lt; 4; i++) {
+        printf("a[%d] = %d = %d\n", i, a[i], *(p + i));
+    }
+    return 0;
+}</code></pre>
+
+<h3>Cấp phát bộ nhớ động (giới thiệu)</h3>
+<p>Khi chưa biết trước số phần tử, có thể xin cấp bộ nhớ lúc chạy bằng <code>malloc</code> (thư viện <code>stdlib.h</code>) và phải giải phóng bằng <code>free</code> khi dùng xong:</p>
+<pre><code>int *ds = (int *)malloc(n * sizeof(int));   /* mang n so nguyen */
+if (ds == NULL) { printf("Khong du bo nho!\n"); return 1; }
+/* ... su dung ds[0] .. ds[n-1] ... */
+free(ds);</code></pre>
+
+<h2 id="chuoi">5.2. Chuỗi ký tự</h2>
+<h3>Bản chất của chuỗi</h3>
+<p>Chuỗi trong C là <b>mảng ký tự kết thúc bằng ký tự rỗng <code>'\0'</code></b> (mã ASCII 0). Ký tự <code>'\0'</code> đánh dấu điểm kết thúc, nên mảng phải có kích thước ít nhất bằng số ký tự + 1.</p>
+<pre><code>char bs[9] = "29A12345";</code></pre>
+<table class="arr">
+<tr><th>Chỉ số</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+<tr><th>Ký tự</th><td>'2'</td><td>'9'</td><td>'A'</td><td>'1'</td><td>'2'</td><td>'3'</td><td>'4'</td><td>'5'</td><td>'\0'</td></tr>
+</table>
+<pre><code>char s1[50];                    /* chuoi toi da 49 ky tu */
+char s2[] = "Cong an";          /* kich thuoc tu dong = 8 */
+char s3[20] = "113";</code></pre>
+<div class="warn">Không thể gán chuỗi bằng dấu <code>=</code> sau khi khai báo (<code>s1 = "abc";</code> là sai) và không so sánh chuỗi bằng <code>==</code>. Phải dùng hàm <code>strcpy</code> và <code>strcmp</code>.</div>
+
+<h3>Nhập, xuất chuỗi</h3>
+<table>
+<tr><th>Cách</th><th>Đặc điểm</th></tr>
+<tr><td><code>scanf("%s", s);</code></td><td>Đọc đến khoảng trắng đầu tiên — chỉ dùng cho chuỗi không có dấu cách (biển số, mật khẩu). Không có <code>&amp;</code> vì tên mảng đã là địa chỉ.</td></tr>
+<tr><td><code>fgets(s, sizeof(s), stdin);</code></td><td>Đọc cả dòng (kể cả dấu cách), không vượt quá kích thước mảng — <b>an toàn</b>. Lưu luôn ký tự <code>'\n'</code> vào cuối chuỗi.</td></tr>
+<tr><td><code>printf("%s", s);</code> / <code>puts(s);</code></td><td>In chuỗi; <code>puts</code> tự xuống dòng.</td></tr>
+</table>
+<p>Xóa ký tự <code>'\n'</code> do <code>fgets</code> để lại: <code>s[strcspn(s, "\n")] = '\0';</code> (<code>strcspn</code> trả về vị trí của <code>'\n'</code>).</p>
+<div class="warn"><b>Không dùng hàm <code>gets()</code></b>: hàm này không giới hạn độ dài, gây tràn bộ đệm và đã bị loại khỏi chuẩn C11. Khi trộn <code>scanf("%d")</code> với <code>fgets</code>, cần gọi <code>getchar();</code> sau <code>scanf</code> để bỏ ký tự xuống dòng còn trong bộ đệm (xem <b>Bài 31</b>).</div>
+
+<h3>Thư viện string.h</h3>
+<table>
+<tr><th>Hàm</th><th>Chức năng</th><th>Ví dụ</th></tr>
+<tr><td><code>strlen(s)</code></td><td>Độ dài chuỗi (không tính <code>'\0'</code>)</td><td><code>strlen("113")</code> → 3</td></tr>
+<tr><td><code>strcpy(dich, nguon)</code></td><td>Sao chép chuỗi nguồn vào đích</td><td><code>strcpy(s, "Cong an");</code></td></tr>
+<tr><td><code>strcat(s1, s2)</code></td><td>Nối s2 vào cuối s1</td><td>"Cong " + "an" → "Cong an"</td></tr>
+<tr><td><code>strcmp(s1, s2)</code></td><td>So sánh: 0 nếu bằng nhau; âm nếu s1 &lt; s2; dương nếu s1 &gt; s2</td><td><code>if (strcmp(mk, "Ab@12345") == 0)</code></td></tr>
+<tr><td><code>strstr(s, t)</code></td><td>Tìm t trong s; trả về con trỏ tới vị trí tìm thấy hoặc <code>NULL</code></td><td>Tìm từ khóa trong tin nhắn</td></tr>
+<tr><td><code>strchr(s, c)</code></td><td>Tìm ký tự c trong s</td><td><code>strchr(email, '@')</code></td></tr>
+</table>
+<p><b>Lưu ý an toàn:</b> <code>strcpy</code>, <code>strcat</code> không kiểm tra kích thước mảng đích. Phải bảo đảm mảng đích đủ chỗ, hoặc dùng <code>strncpy</code>, <code>strncat</code> có giới hạn số ký tự.</p>
+
+<h3>Thư viện ctype.h – xử lý từng ký tự</h3>
+<table>
+<tr><th>Hàm</th><th>Ý nghĩa</th><th>Hàm</th><th>Ý nghĩa</th></tr>
+<tr><td><code>isdigit(c)</code></td><td>c là chữ số?</td><td><code>isalpha(c)</code></td><td>c là chữ cái?</td></tr>
+<tr><td><code>isupper(c)</code></td><td>c là chữ hoa?</td><td><code>islower(c)</code></td><td>c là chữ thường?</td></tr>
+<tr><td><code>isspace(c)</code></td><td>c là khoảng trắng?</td><td><code>isalnum(c)</code></td><td>c là chữ cái hoặc chữ số?</td></tr>
+<tr><td><code>toupper(c)</code></td><td>Đổi sang chữ hoa</td><td><code>tolower(c)</code></td><td>Đổi sang chữ thường</td></tr>
+</table>
+
+<h3>Duyệt chuỗi</h3>
+<p>Mẫu cơ bản: duyệt từng ký tự cho đến khi gặp <code>'\0'</code>.</p>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+
+int main() {
+    char mk[] = "Cand@2026";
+    int i, so = 0, hoa = 0;
+
+    for (i = 0; mk[i] != '\0'; i++) {
+        if (isdigit(mk[i])) so++;
+        if (isupper(mk[i])) hoa++;
+    }
+    printf("Chu so: %d, chu hoa: %d\n", so, hoa);
+    return 0;
+}</code></pre>
+<pre class="out">Chu so: 4, chu hoa: 1</pre>
+
+<h3>Ví dụ: mật mã Caesar</h3>
+<p>Thuật toán mã hóa cổ điển: thay mỗi chữ cái bằng chữ cái cách nó k vị trí. Minh họa cho việc coi ký tự là số:</p>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    char s[] = "Hen gap tai diem A";
+    int k = 3, i;
+
+    for (i = 0; s[i] != '\0'; i++) {
+        if (s[i] &gt;= 'a' &amp;&amp; s[i] &lt;= 'z')
+            s[i] = 'a' + (s[i] - 'a' + k) % 26;
+        else if (s[i] &gt;= 'A' &amp;&amp; s[i] &lt;= 'Z')
+            s[i] = 'A' + (s[i] - 'A' + k) % 26;
+    }
+    printf("Ban ma: %s\n", s);
+    return 0;
+}</code></pre>
+<pre class="out">Ban ma: Khq jds wdl glhp D</pre>
+<div class="note">Mật mã Caesar chỉ có 25 khóa nên bị phá dễ dàng bằng cách thử tất cả. Các hệ thống thực tế dùng thuật toán mã hóa hiện đại (AES, RSA…) — nội dung của các học phần an toàn thông tin.</div>
+
+<h2 id="tep">5.3. Xử lý tệp (file)</h2>
+<h3>Vì sao cần tệp?</h3>
+<p>Dữ liệu trong biến chỉ tồn tại khi chương trình đang chạy (lưu ở RAM). Muốn lưu trữ lâu dài — danh sách cán bộ, nhật ký truy cập, dữ liệu camera — phải ghi ra <b>tệp</b> trên ổ đĩa. C hỗ trợ hai loại: <b>tệp văn bản</b> (đọc được bằng Notepad) và <b>tệp nhị phân</b>. Học phần tập trung vào tệp văn bản.</p>
+<h3>Quy trình làm việc với tệp</h3>
+<div class="flow"><div><b>1. Khai báo</b><br><small>FILE *f;</small></div><span>→</span><div><b>2. Mở tệp</b><br><small>f = fopen(...)</small></div><span>→</span><div><b>3. Kiểm tra</b><br><small>f != NULL ?</small></div><span>→</span><div><b>4. Đọc / ghi</b><br><small>fprintf, fscanf, fgets…</small></div><span>→</span><div><b>5. Đóng tệp</b><br><small>fclose(f)</small></div></div>
+<pre><code>FILE *f = fopen("ten_tep.txt", "che_do");</code></pre>
+<table>
+<tr><th>Chế độ</th><th>Ý nghĩa</th><th>Nếu tệp chưa tồn tại</th><th>Nếu tệp đã tồn tại</th></tr>
+<tr><td><code>"r"</code></td><td>Đọc (read)</td><td>Trả về <code>NULL</code></td><td>Đọc từ đầu tệp</td></tr>
+<tr><td><code>"w"</code></td><td>Ghi (write)</td><td>Tạo tệp mới</td><td><b>Xóa hết nội dung cũ</b>, ghi mới</td></tr>
+<tr><td><code>"a"</code></td><td>Ghi nối (append)</td><td>Tạo tệp mới</td><td>Giữ nội dung cũ, ghi thêm vào cuối</td></tr>
+<tr><td><code>"r+"</code>, <code>"w+"</code>, <code>"a+"</code></td><td>Vừa đọc vừa ghi</td><td colspan="2">Tương ứng với r, w, a</td></tr>
+<tr><td><code>"rb"</code>, <code>"wb"</code>…</td><td>Tệp nhị phân</td><td colspan="2"></td></tr>
+</table>
+<div class="warn"><b>Luôn kiểm tra kết quả <code>fopen</code></b>: tệp có thể không tồn tại, sai đường dẫn hoặc không có quyền truy cập. Dùng con trỏ <code>NULL</code> mà không kiểm tra sẽ làm chương trình bị dừng đột ngột. <b>Luôn <code>fclose</code></b> sau khi dùng xong để dữ liệu được ghi hẳn xuống đĩa.</div>
+<p><b>Đường dẫn:</b> chỉ ghi tên tệp (<code>"canbo.txt"</code>) thì tệp nằm cùng thư mục chương trình đang chạy. Đường dẫn đầy đủ trên Windows phải viết dấu <code>\</code> kép: <code>"D:\\GiangDay\\LapTrinhC\\canbo.txt"</code> (hoặc dùng <code>/</code>).</p>
+
+<h3>Các hàm đọc, ghi tệp văn bản</h3>
+<table>
+<tr><th>Ghi</th><th>Đọc</th><th>Đơn vị xử lý</th></tr>
+<tr><td><code>fprintf(f, "định dạng", ...)</code></td><td><code>fscanf(f, "định dạng", ...)</code></td><td>Theo định dạng (giống printf/scanf)</td></tr>
+<tr><td><code>fputs(s, f)</code></td><td><code>fgets(s, n, f)</code></td><td>Từng dòng</td></tr>
+<tr><td><code>fputc(c, f)</code></td><td><code>fgetc(f)</code></td><td>Từng ký tự</td></tr>
+</table>
+<p>Nhận biết hết tệp: <code>fgets</code> trả về <code>NULL</code>; <code>fgetc</code> trả về <code>EOF</code>; <code>fscanf</code> trả về số giá trị đọc được (nhỏ hơn số mong muốn hoặc <code>EOF</code> khi hết dữ liệu).</p>
+
+<h3>Ví dụ 1: Ghi tệp</h3>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    FILE *f = fopen("tocdo.txt", "w");
+    if (f == NULL) {
+        printf("Khong tao duoc tep!\n");
+        return 1;
+    }
+    fprintf(f, "%s %d\n", "29A12345", 75);
+    fprintf(f, "%s %d\n", "30F56789", 92);
+    fprintf(f, "%s %d\n", "43A13579", 101);
+    fclose(f);
+    printf("Da ghi xong tep tocdo.txt\n");
+    return 0;
+}</code></pre>
+<p>Nội dung tệp <code>tocdo.txt</code> sau khi chạy:</p>
+<pre class="out">29A12345 75
+30F56789 92
+43A13579 101</pre>
+
+<h3>Ví dụ 2: Đọc tệp theo định dạng</h3>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    FILE *f;
+    char bienSo[20];
+    int tocDo, dem = 0;
+
+    f = fopen("tocdo.txt", "r");
+    if (f == NULL) {
+        printf("Khong tim thay tep!\n");
+        return 1;
+    }
+    while (fscanf(f, "%s %d", bienSo, &amp;tocDo) == 2) {
+        dem++;
+        printf("%d. %s - %d km/h\n", dem, bienSo, tocDo);
+    }
+    fclose(f);
+    return 0;
+}</code></pre>
+<pre class="out">1. 29A12345 - 75 km/h
+2. 30F56789 - 92 km/h
+3. 43A13579 - 101 km/h</pre>
+
+<h3>Ví dụ 3: Đọc từng dòng và ghi nối</h3>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    FILE *f;
+    char dong[200];
+
+    /* Ghi noi them 1 dong nhat ky, giu nguyen noi dung cu */
+    f = fopen("nhatky.txt", "a");
+    if (f == NULL) return 1;
+    fputs("canbo01 | DANG NHAP\n", f);
+    fclose(f);
+
+    /* Doc lai toan bo tep theo tung dong */
+    f = fopen("nhatky.txt", "r");
+    if (f == NULL) return 1;
+    while (fgets(dong, sizeof(dong), f) != NULL) {
+        printf("%s", dong);
+    }
+    fclose(f);
+    return 0;
+}</code></pre>
+<p>Mỗi lần chạy, tệp <code>nhatky.txt</code> có thêm một dòng — đây là cơ chế ghi nhật ký (log) mà các hệ thống thông tin dùng để phục vụ kiểm tra, giám sát an ninh (xem <b>Bài 33</b>).</p>
+
+<h3>Ví dụ 4: Sao chép tệp từng ký tự</h3>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    FILE *nguon = fopen("baocao.txt", "r");
+    FILE *dich;
+    int c;                                 /* int de chua duoc EOF */
+
+    if (nguon == NULL) return 1;
+    dich = fopen("baocao_saoluu.txt", "w");
+    if (dich == NULL) { fclose(nguon); return 1; }
+
+    while ((c = fgetc(nguon)) != EOF) {
+        fputc(c, dich);
+    }
+    fclose(nguon);
+    fclose(dich);
+    printf("Sao luu xong!\n");
+    return 0;
+}</code></pre>
+<div class="note">Biến nhận kết quả <code>fgetc</code> phải có kiểu <code>int</code>, không phải <code>char</code>, vì <code>EOF</code> (thường bằng −1) là giá trị nằm ngoài các ký tự hợp lệ.</div>
+
+<h2 id="tom-tat">Tóm tắt chương</h2>
+<ul>
+<li>Con trỏ lưu địa chỉ; <code>&amp;</code> lấy địa chỉ, <code>*</code> truy cập giá trị; khởi tạo con trỏ trước khi dùng, kiểm tra <code>NULL</code>.</li>
+<li>Chuỗi là mảng char kết thúc <code>'\0'</code>; dùng <code>fgets</code> để đọc an toàn; dùng các hàm <code>string.h</code>, <code>ctype.h</code>; không dùng <code>gets</code>.</li>
+<li>Làm việc với tệp: khai báo <code>FILE *</code> → <code>fopen</code> → kiểm tra <code>NULL</code> → đọc/ghi → <code>fclose</code>. Phân biệt chế độ <code>"w"</code> (ghi đè) và <code>"a"</code> (ghi nối).</li>
+</ul>
+<div class="hw"><b>Bài tập tương ứng:</b> Bài 20 (con trỏ), Bài 26–30 (chuỗi), Bài 31–35 (tệp).</div>
+<div class="pager"><a href="chuong4.html">← Chương 4</a><a href="index.html">Mục lục →</a></div></main></div><script>
+document.querySelectorAll('pre > code').forEach(function(el){
+ var src=el.textContent, out='', re=/(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:\\.|[^"\\])*")|('(?:\\.|[^'\\])')|(^[ \t]*#[^\n]*)|\b(int|char|float|double|void|long|short|unsigned|const|if|else|switch|case|default|break|continue|for|while|do|return|sizeof|struct)\b|\b(FILE|NULL|EOF|time_t)\b|\b(\d+\.?\d*f?)\b/gm, last=0, m;
+ function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+ while((m=re.exec(src))){ out+=esc(src.slice(last,m.index));
+  var cls=m[1]?'c':(m[2]||m[3])?'s':m[4]?'p':m[5]?'k':m[6]?'t':'n';
+  out+='<span class="'+cls+'">'+esc(m[0])+'</span>'; last=re.lastIndex; }
+ el.innerHTML=out+esc(src.slice(last));
+});
+</script></body></html>

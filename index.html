@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài giảng Lập trình C – Lập trình C</title><style>
+:root{--navy:#1f3a5f;--blue:#2e6da4;--bg:#f6f7f9;--line:#dde2e8;--ink:#1d2329;--muted:#5b6672}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16.5px}
+header{background:var(--navy);color:#fff;padding:14px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header a{color:#cfe0f3;text-decoration:none;font-size:14px}header a:hover{color:#fff}header .brand{font-weight:600;color:#fff;font-size:15px;margin-right:auto}
+.wrap{display:flex;max-width:1240px;margin:0 auto;gap:28px;padding:24px}
+nav.toc{position:sticky;top:16px;align-self:flex-start;width:250px;flex-shrink:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:14px}
+nav.toc b{display:block;margin-bottom:6px;color:var(--navy)}nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:3px 0}nav.toc a:hover{color:var(--blue)}
+main{flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px 40px 40px}
+h1{color:var(--navy);margin:0 0 4px;font-size:30px}.sub{color:var(--muted);margin:0 0 22px}
+h2{color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:6px;margin-top:38px;font-size:23px}h3{color:var(--blue);margin-top:26px;font-size:18.5px}
+code{font-family:Consolas,"Courier New",monospace;background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#1e2530;color:#e3e8ee;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:14.5px;line-height:1.5}
+pre code{background:none;padding:0;color:inherit;font-size:inherit}
+pre.out{background:#f1f4f1;color:#22412a;border-left:4px solid #5a9e6f;font-family:Consolas,monospace}
+pre.out i{color:#9a5b00;font-style:normal;font-weight:600}
+.k{color:#7cb7ff}.s{color:#e6c07b}.c{color:#7f8c99;font-style:italic}.p{color:#d08ae8}.n{color:#f2a07b}.t{color:#5fd3bc}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:#eaf0f6;color:var(--navy)}
+table.arr td{text-align:center;font-family:Consolas,monospace}
+.note,.tip,.warn,.hw{padding:12px 16px;border-radius:6px;margin:16px 0;border-left:4px solid}
+.note{background:#eef5fc;border-color:var(--blue)}.tip{background:#eef8f0;border-color:#4a9a62}.warn{background:#fdf3e8;border-color:#d9822b}.hw{background:#f4f1fb;border-color:#7a5cc2}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}.flow div{background:#eaf0f6;border:1px solid #c5d3e2;border-radius:6px;padding:8px 12px;text-align:center;font-size:14px}.flow span{color:var(--muted);font-weight:600}
+kbd{border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:.85em;background:#fafafa}
+.pager{display:flex;justify-content:space-between;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}.pager a{color:var(--blue);text-decoration:none;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin:20px 0}
+.card{border:1px solid var(--line);border-radius:8px;padding:18px;text-decoration:none;color:var(--ink);background:#fff;transition:.15s}.card:hover{border-color:var(--blue);box-shadow:0 2px 10px rgba(31,58,95,.12)}
+.card .no{color:var(--blue);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}.card h3{margin:4px 0 8px;color:var(--navy)}.card p{margin:0;color:var(--muted);font-size:14.5px}
+@media(max-width:900px){nav.toc{display:none}main{padding:20px}.wrap{padding:12px}}
+@media print{header,nav.toc,.pager{display:none}main{border:none}}
+</style></head><body>
+<header><span class="brand">LẬP TRÌNH C – Học viện Kỹ thuật và Công nghệ an ninh</span><a href="index.html">Trang chủ</a><a href="chuong1.html">Chương 1</a><a href="chuong2.html">Chương 2</a><a href="chuong3.html">Chương 3</a><a href="chuong4.html">Chương 4</a><a href="chuong5.html">Chương 5</a></header>
+<div class="wrap"><main><h1>Bài giảng Lập trình C</h1><p class="sub">Học phần Lập trình C – Tài liệu lý thuyết và hướng dẫn thực hành</p>
+
+<p>Bộ bài giảng gồm 5 chương, trình bày lý thuyết ngôn ngữ lập trình C từ cơ bản đến nâng cao, kèm ví dụ minh họa gắn với thực tiễn công tác Công an. Mỗi chương kết thúc bằng phần tóm tắt và danh sách bài tập tương ứng trong tệp <b>BaiTap_LapTrinhC.docx</b>.</p>
+<div class="cards"><a class="card" href="chuong1.html"><div class="no">Chương 1</div><h3>Tổng quan về ngôn ngữ C</h3><p>Lịch sử, đặc điểm, quá trình biên dịch, môi trường lập trình, cấu trúc chương trình, nhập xuất cơ bản, các loại lỗi.</p></a><a class="card" href="chuong2.html"><div class="no">Chương 2</div><h3>Biến và kiểu dữ liệu</h3><p>Biến, hằng, các kiểu int, char, chuỗi, float/double, nhập xuất có định dạng, toán tử, ép kiểu.</p></a><a class="card" href="chuong3.html"><div class="no">Chương 3</div><h3>Cấu trúc điều khiển</h3><p>if, if-else, else if, switch-case, vòng lặp for, while, do-while, break, continue.</p></a><a class="card" href="chuong4.html"><div class="no">Chương 4</div><h3>Mảng và hàm</h3><p>Mảng một chiều, hai chiều, sắp xếp, tìm kiếm; xây dựng hàm, truyền tham trị, truyền địa chỉ, đệ quy.</p></a><a class="card" href="chuong5.html"><div class="no">Chương 5</div><h3>Con trỏ, xử lý chuỗi và tệp</h3><p>Con trỏ, chuỗi ký tự và thư viện string.h, ctype.h; đọc, ghi tệp văn bản.</p></a></div>
+<h2 id="phan-bo">Phân bổ bài tập theo chương</h2>
+<table>
+<tr><th>Phần bài tập</th><th>Nội dung</th><th>Số bài</th><th>Chương lý thuyết</th></tr>
+<tr><td>Phần 1 (Bài 1–5)</td><td>Nhập xuất, kiểu int, char, chuỗi, float</td><td>5</td><td><a href="chuong2.html">Chương 2</a></td></tr>
+<tr><td>Phần 2 (Bài 6–10)</td><td>Cấu trúc điều kiện if</td><td>5</td><td><a href="chuong3.html">Chương 3</a></td></tr>
+<tr><td>Phần 3 (Bài 11–15)</td><td>Vòng lặp for, while, do-while; switch-case</td><td>5</td><td><a href="chuong3.html">Chương 3</a></td></tr>
+<tr><td>Phần 4 (Bài 16–20)</td><td>Hàm</td><td>5</td><td><a href="chuong4.html">Chương 4</a></td></tr>
+<tr><td>Phần 5 (Bài 21–25)</td><td>Mảng</td><td>5</td><td><a href="chuong4.html">Chương 4</a></td></tr>
+<tr><td>Phần 6 (Bài 26–30)</td><td>Xử lý chuỗi</td><td>5</td><td><a href="chuong5.html">Chương 5</a></td></tr>
+<tr><td>Phần 7 (Bài 31–35)</td><td>Xử lý tệp</td><td>5</td><td><a href="chuong5.html">Chương 5</a></td></tr>
+</table>
+<h2 id="huong-dan">Hướng dẫn học tập</h2>
+<ul>
+<li>Đọc lý thuyết từng chương, gõ lại và chạy thử các ví dụ (không sao chép) để quen cú pháp.</li>
+<li>Làm bài tập theo đúng thứ tự cấp độ; tự kiểm tra bằng dữ liệu ví dụ trong đề, sau đó mới đối chiếu với mã nguồn tham khảo trong thư mục <code>MaNguon</code>.</li>
+<li>Mã nguồn lưu dạng <code>.cpp</code> để mở trực tiếp bằng Dev-C++ nhưng viết hoàn toàn theo cú pháp chuẩn C (C99).</li>
+<li>Các bài xử lý tệp (Bài 32, 34, 35) cần đặt tệp dữ liệu mẫu cùng thư mục với tệp chương trình.</li>
+</ul>
+<div class="flow"><div>Đọc lý thuyết</div><span>→</span><div>Chạy ví dụ</div><span>→</span><div>Làm bài tập</div><span>→</span><div>Kiểm thử</div><span>→</span><div>Đối chiếu mã nguồn</div></div>
+</main></div><script>
+document.querySelectorAll('pre > code').forEach(function(el){
+ var src=el.textContent, out='', re=/(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:\\.|[^"\\])*")|('(?:\\.|[^'\\])')|(^[ \t]*#[^\n]*)|\b(int|char|float|double|void|long|short|unsigned|const|if|else|switch|case|default|break|continue|for|while|do|return|sizeof|struct)\b|\b(FILE|NULL|EOF|time_t)\b|\b(\d+\.?\d*f?)\b/gm, last=0, m;
+ function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+ while((m=re.exec(src))){ out+=esc(src.slice(last,m.index));
+  var cls=m[1]?'c':(m[2]||m[3])?'s':m[4]?'p':m[5]?'k':m[6]?'t':'n';
+  out+='<span class="'+cls+'">'+esc(m[0])+'</span>'; last=re.lastIndex; }
+ el.innerHTML=out+esc(src.slice(last));
+});
+</script></body></html>

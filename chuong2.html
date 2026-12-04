@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 2. Biến và kiểu dữ liệu – Lập trình C</title><style>
+:root{--navy:#1f3a5f;--blue:#2e6da4;--bg:#f6f7f9;--line:#dde2e8;--ink:#1d2329;--muted:#5b6672}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16.5px}
+header{background:var(--navy);color:#fff;padding:14px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header a{color:#cfe0f3;text-decoration:none;font-size:14px}header a:hover{color:#fff}header .brand{font-weight:600;color:#fff;font-size:15px;margin-right:auto}
+.wrap{display:flex;max-width:1240px;margin:0 auto;gap:28px;padding:24px}
+nav.toc{position:sticky;top:16px;align-self:flex-start;width:250px;flex-shrink:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:14px}
+nav.toc b{display:block;margin-bottom:6px;color:var(--navy)}nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:3px 0}nav.toc a:hover{color:var(--blue)}
+main{flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px 40px 40px}
+h1{color:var(--navy);margin:0 0 4px;font-size:30px}.sub{color:var(--muted);margin:0 0 22px}
+h2{color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:6px;margin-top:38px;font-size:23px}h3{color:var(--blue);margin-top:26px;font-size:18.5px}
+code{font-family:Consolas,"Courier New",monospace;background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#1e2530;color:#e3e8ee;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:14.5px;line-height:1.5}
+pre code{background:none;padding:0;color:inherit;font-size:inherit}
+pre.out{background:#f1f4f1;color:#22412a;border-left:4px solid #5a9e6f;font-family:Consolas,monospace}
+pre.out i{color:#9a5b00;font-style:normal;font-weight:600}
+.k{color:#7cb7ff}.s{color:#e6c07b}.c{color:#7f8c99;font-style:italic}.p{color:#d08ae8}.n{color:#f2a07b}.t{color:#5fd3bc}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:#eaf0f6;color:var(--navy)}
+table.arr td{text-align:center;font-family:Consolas,monospace}
+.note,.tip,.warn,.hw{padding:12px 16px;border-radius:6px;margin:16px 0;border-left:4px solid}
+.note{background:#eef5fc;border-color:var(--blue)}.tip{background:#eef8f0;border-color:#4a9a62}.warn{background:#fdf3e8;border-color:#d9822b}.hw{background:#f4f1fb;border-color:#7a5cc2}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}.flow div{background:#eaf0f6;border:1px solid #c5d3e2;border-radius:6px;padding:8px 12px;text-align:center;font-size:14px}.flow span{color:var(--muted);font-weight:600}
+kbd{border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:.85em;background:#fafafa}
+.pager{display:flex;justify-content:space-between;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}.pager a{color:var(--blue);text-decoration:none;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin:20px 0}
+.card{border:1px solid var(--line);border-radius:8px;padding:18px;text-decoration:none;color:var(--ink);background:#fff;transition:.15s}.card:hover{border-color:var(--blue);box-shadow:0 2px 10px rgba(31,58,95,.12)}
+.card .no{color:var(--blue);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}.card h3{margin:4px 0 8px;color:var(--navy)}.card p{margin:0;color:var(--muted);font-size:14.5px}
+@media(max-width:900px){nav.toc{display:none}main{padding:20px}.wrap{padding:12px}}
+@media print{header,nav.toc,.pager{display:none}main{border:none}}
+</style></head><body>
+<header><span class="brand">LẬP TRÌNH C – Học viện Kỹ thuật và Công nghệ an ninh</span><a href="index.html">Trang chủ</a><a href="chuong1.html">Chương 1</a><a href="chuong2.html">Chương 2</a><a href="chuong3.html">Chương 3</a><a href="chuong4.html">Chương 4</a><a href="chuong5.html">Chương 5</a></header>
+<div class="wrap"><nav class="toc"><b>Nội dung</b><a href="#bien">2.1. Biến</a><a href="#kieu">2.2. Các kiểu dữ liệu cơ bản</a><a href="#hang">2.3. Hằng</a><a href="#dinh-dang">2.4. Nhập xuất có định dạng</a><a href="#toan-tu">2.5. Toán tử và biểu thức</a><a href="#vi-du">2.6. Ví dụ tổng hợp</a><a href="#tom-tat">Tóm tắt chương</a></nav><main><h1>Chương 2. Biến và kiểu dữ liệu</h1><p class="sub">Biến, hằng, các kiểu int, char, chuỗi, float/double, nhập xuất có định dạng, toán tử, ép kiểu.</p>
+<h2 id="bien">2.1. Biến</h2>
+<p><b>Biến</b> là một vùng nhớ được đặt tên, dùng để lưu dữ liệu mà giá trị có thể thay đổi trong khi chương trình chạy. Mỗi biến có: <b>tên</b>, <b>kiểu dữ liệu</b> (quyết định kích thước vùng nhớ và loại giá trị lưu được), <b>giá trị</b> và <b>địa chỉ</b> trong bộ nhớ.</p>
+<p>Cú pháp khai báo:</p>
+<pre><code>kieu_du_lieu ten_bien;
+kieu_du_lieu ten_bien = gia_tri_khoi_tao;
+kieu_du_lieu bien1, bien2, bien3;</code></pre>
+<pre><code>int soCanBo;               /* khai bao, chua co gia tri xac dinh */
+int soXe = 7;              /* khai bao va khoi tao */
+float vanToc = 60.5;
+char loaiXe = 'M';
+int ngay, thang, nam;      /* khai bao nhieu bien cung kieu */</code></pre>
+<div class="warn"><b>Chú ý:</b> biến cục bộ chưa khởi tạo mang <b>giá trị rác</b> (giá trị ngẫu nhiên còn sót trong bộ nhớ). Luôn gán giá trị ban đầu cho các biến dùng để cộng dồn, đếm: <code>int tong = 0, dem = 0;</code></div>
+
+<h2 id="kieu">2.2. Các kiểu dữ liệu cơ bản</h2>
+<table>
+<tr><th>Kiểu</th><th>Kích thước thường gặp</th><th>Phạm vi giá trị</th><th>Ví dụ sử dụng</th></tr>
+<tr><td><code>char</code></td><td>1 byte</td><td>-128 … 127 (một ký tự ASCII)</td><td>Loại xe <code>'M'</code>, hạng GPLX <code>'B'</code></td></tr>
+<tr><td><code>int</code></td><td>4 byte</td><td>khoảng -2,1 tỷ … 2,1 tỷ</td><td>Số cán bộ, số vụ việc, năm sinh</td></tr>
+<tr><td><code>long long</code></td><td>8 byte</td><td>khoảng ±9,2 × 10<sup>18</sup></td><td>Số rất lớn (số CCCD 12 chữ số)</td></tr>
+<tr><td><code>float</code></td><td>4 byte</td><td>±3,4 × 10<sup>38</sup>, chính xác ~6–7 chữ số</td><td>Vận tốc, điểm, nồng độ cồn</td></tr>
+<tr><td><code>double</code></td><td>8 byte</td><td>±1,7 × 10<sup>308</sup>, chính xác ~15 chữ số</td><td>Tính toán cần độ chính xác cao</td></tr>
+<tr><td><code>void</code></td><td>–</td><td>Không có giá trị</td><td>Hàm không trả về giá trị</td></tr>
+</table>
+<p>Có thể xem kích thước thực tế trên máy bằng toán tử <code>sizeof</code>:</p>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    printf("char  : %d byte\n", (int)sizeof(char));
+    printf("int   : %d byte\n", (int)sizeof(int));
+    printf("float : %d byte\n", (int)sizeof(float));
+    printf("double: %d byte\n", (int)sizeof(double));
+    return 0;
+}</code></pre>
+<pre class="out">char  : 1 byte
+int   : 4 byte
+float : 4 byte
+double: 8 byte</pre>
+
+<h3>2.2.1. Kiểu số nguyên <code>int</code></h3>
+<p>Lưu số không có phần thập phân. Đặc biệt quan trọng là <b>phép chia nguyên</b>: khi chia hai số nguyên, phần thập phân bị cắt bỏ.</p>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int soCanBo = 45;
+    printf("45 / 7 = %d\n", soCanBo / 7);   /* thuong nguyen */
+    printf("45 %% 7 = %d\n", soCanBo % 7);  /* phan du; %% de in dau % */
+    return 0;
+}</code></pre>
+<pre class="out">45 / 7 = 6
+45 % 7 = 3</pre>
+<p>Ứng dụng: 45 cán bộ, xe 7 chỗ → 6 xe đầy, còn dư 3 người (xem <b>Bài 1</b>).</p>
+
+<h3>2.2.2. Kiểu ký tự <code>char</code></h3>
+<p>Một biến <code>char</code> lưu <b>một</b> ký tự, đặt trong dấu nháy đơn: <code>'A'</code>, <code>'7'</code>, <code>'@'</code>. Thực chất máy lưu <b>mã ASCII</b> của ký tự (một số nguyên), vì vậy có thể in ở dạng ký tự (<code>%c</code>) hoặc dạng số (<code>%d</code>) và có thể làm phép tính.</p>
+<table>
+<tr><th>Ký tự</th><th>'0'…'9'</th><th>'A'…'Z'</th><th>'a'…'z'</th><th>' ' (dấu cách)</th><th>'\n'</th></tr>
+<tr><td>Mã ASCII</td><td>48…57</td><td>65…90</td><td>97…122</td><td>32</td><td>10</td></tr>
+</table>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    char c = 'b';
+    printf("Ky tu: %c, ma ASCII: %d\n", c, c);
+    printf("Chu hoa: %c\n", c - 32);       /* 'b'(98) - 32 = 'B'(66) */
+    printf("Ky tu ke tiep: %c\n", c + 1);
+    return 0;
+}</code></pre>
+<pre class="out">Ky tu: b, ma ASCII: 98
+Chu hoa: B
+Ky tu ke tiep: c</pre>
+<p>Thư viện <code>ctype.h</code> có sẵn các hàm <code>toupper(c)</code>, <code>tolower(c)</code>, <code>isdigit(c)</code>… (xem Chương 5). Các ký tự đặc biệt viết bằng <b>dãy thoát</b>: <code>'\n'</code> (xuống dòng), <code>'\t'</code> (tab), <code>'\\'</code> (dấu \), <code>'\''</code> (nháy đơn), <code>'\0'</code> (ký tự rỗng, kết thúc chuỗi).</p>
+
+<h3>2.2.3. Chuỗi ký tự (giới thiệu)</h3>
+<p>C không có kiểu chuỗi riêng; chuỗi là <b>mảng các ký tự</b> kết thúc bằng ký tự <code>'\0'</code>. Hằng chuỗi đặt trong nháy kép: <code>"29A12345"</code>.</p>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char bienSo[15];             /* luu toi da 14 ky tu + '\0' */
+
+    printf("Nhap bien so: ");
+    scanf("%s", bienSo);         /* chuoi KHONG can dau &amp; */
+    printf("Bien so: %s, gom %d ky tu\n", bienSo, (int)strlen(bienSo));
+    return 0;
+}</code></pre>
+<pre class="out">Nhap bien so: <i>29A12345</i>
+Bien so: 29A12345, gom 8 ky tu</pre>
+<div class="note"><code>scanf("%s", ...)</code> chỉ đọc đến dấu cách đầu tiên. Muốn đọc cả dòng có dấu cách (họ tên, địa chỉ) dùng <code>fgets()</code> — trình bày chi tiết ở Chương 5 và <b>Bài 3</b>.</div>
+
+<h3>2.2.4. Kiểu số thực <code>float</code> và <code>double</code></h3>
+<p>Lưu số có phần thập phân, dùng dấu chấm: <code>3.5</code>, <code>0.25</code>, <code>1.5e3</code> (= 1500). Mặc định một hằng số thực như <code>0.4</code> có kiểu <code>double</code>; thêm hậu tố <code>f</code> (<code>0.4f</code>) để có kiểu <code>float</code>.</p>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    float quangDuong = 12.5, vanToc = 50;
+    float thoiGian = quangDuong / vanToc;
+
+    printf("Thoi gian: %f gio\n", thoiGian);
+    printf("Thoi gian: %.2f gio\n", thoiGian);     /* 2 chu so thap phan */
+    printf("Tuong duong %.1f phut\n", thoiGian * 60);
+    return 0;
+}</code></pre>
+<pre class="out">Thoi gian: 0.250000 gio
+Thoi gian: 0.25 gio
+Tuong duong 15.0 phut</pre>
+<div class="warn"><b>Số thực không chính xác tuyệt đối.</b> Máy lưu số thực ở hệ nhị phân nên nhiều giá trị như 0,1 hay 0,4 chỉ được lưu xấp xỉ. Vì vậy: (1) tránh so sánh bằng <code>==</code> giữa hai số thực tính toán ra; (2) khi so sánh biến <code>float</code> với hằng số, nên dùng hằng <code>float</code>: <code>if (nongDo &lt;= 0.4f)</code> (xem <b>Bài 7</b>).</div>
+
+<h2 id="hang">2.3. Hằng</h2>
+<p><b>Hằng</b> là giá trị không thay đổi trong suốt chương trình. Có hai cách khai báo:</p>
+<pre><code>#define SO_CHO 7                 /* hang tien xu ly, khong co dau ; */
+const float GIOI_HAN_CON = 0.25; /* bien hang, khong the gan lai */</code></pre>
+<p>Dùng hằng giúp chương trình dễ đọc, dễ sửa: khi quy định thay đổi chỉ cần sửa một chỗ. Quy ước đặt tên hằng bằng chữ IN HOA.</p>
+
+<h2 id="dinh-dang">2.4. Nhập xuất có định dạng</h2>
+<table>
+<tr><th>Đặc tả</th><th>Kiểu dữ liệu</th><th>printf</th><th>scanf</th></tr>
+<tr><td><code>%d</code></td><td>int</td><td><code>printf("%d", n);</code></td><td><code>scanf("%d", &amp;n);</code></td></tr>
+<tr><td><code>%lld</code></td><td>long long</td><td><code>printf("%lld", x);</code></td><td><code>scanf("%lld", &amp;x);</code></td></tr>
+<tr><td><code>%c</code></td><td>char</td><td><code>printf("%c", c);</code></td><td><code>scanf(" %c", &amp;c);</code></td></tr>
+<tr><td><code>%s</code></td><td>chuỗi</td><td><code>printf("%s", s);</code></td><td><code>scanf("%s", s);</code> (không có &amp;)</td></tr>
+<tr><td><code>%f</code></td><td>float</td><td><code>printf("%.2f", x);</code></td><td><code>scanf("%f", &amp;x);</code></td></tr>
+<tr><td><code>%lf</code></td><td>double</td><td><code>printf("%.2f", y);</code></td><td><code>scanf("%lf", &amp;y);</code></td></tr>
+</table>
+<h3>Điều khiển độ rộng và căn lề</h3>
+<pre><code>printf("[%5d]\n", 42);      /* [   42]  rong 5, can phai  */
+printf("[%-5d]\n", 42);     /* [42   ]  can trai          */
+printf("[%8.2f]\n", 3.14159);/* [    3.14]                */
+printf("[%05d]\n", 42);     /* [00042]  them so 0 phia truoc */</code></pre>
+<h3>Lỗi kinh điển khi đọc ký tự</h3>
+<p>Sau khi nhập một số và nhấn Enter, ký tự xuống dòng <code>'\n'</code> vẫn còn trong bộ đệm. Lệnh <code>scanf("%c", &amp;c)</code> tiếp theo sẽ đọc ngay ký tự <code>'\n'</code> đó. Cách khắc phục: đặt <b>một dấu cách trước %c</b> để bỏ qua các khoảng trắng: <code>scanf(" %c", &amp;c);</code></p>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int soLoi;
+    char loaiXe;
+
+    printf("So loi: ");
+    scanf("%d", &amp;soLoi);
+    printf("Loai xe (M/O): ");
+    scanf(" %c", &amp;loaiXe);      /* dau cach truoc %c */
+    printf("Xe loai %c vi pham %d loi\n", loaiXe, soLoi);
+    return 0;
+}</code></pre>
+
+<h2 id="toan-tu">2.5. Toán tử và biểu thức</h2>
+<h3>Toán tử số học</h3>
+<table>
+<tr><th>Toán tử</th><th>Ý nghĩa</th><th>Ví dụ (a = 17, b = 5)</th><th>Kết quả</th></tr>
+<tr><td><code>+ - *</code></td><td>Cộng, trừ, nhân</td><td><code>a * b</code></td><td>85</td></tr>
+<tr><td><code>/</code></td><td>Chia (nguyên nếu cả hai là số nguyên)</td><td><code>a / b</code></td><td>3</td></tr>
+<tr><td><code>%</code></td><td>Chia lấy dư (chỉ dùng cho số nguyên)</td><td><code>a % b</code></td><td>2</td></tr>
+</table>
+<h3>Toán tử gán và gán kết hợp</h3>
+<pre><code>tong = tong + x;   /* tuong duong:  tong += x; */
+dem = dem - 1;     /* tuong duong:  dem -= 1;  */
+x = x * 2;         /* tuong duong:  x *= 2;    */</code></pre>
+<h3>Toán tử tăng, giảm</h3>
+<p><code>i++</code> / <code>++i</code> tăng <code>i</code> thêm 1; <code>i--</code> / <code>--i</code> giảm 1. Khi đứng riêng thành một câu lệnh, hai dạng là như nhau. Khi nằm trong biểu thức: <code>x = i++;</code> gán rồi mới tăng, <code>x = ++i;</code> tăng rồi mới gán.</p>
+<h3>Toán tử so sánh và logic</h3>
+<p>Kết quả là <b>1 (đúng)</b> hoặc <b>0 (sai)</b>. Trong C, mọi giá trị khác 0 đều được coi là đúng.</p>
+<table>
+<tr><th>So sánh</th><th>Ý nghĩa</th><th>Logic</th><th>Ý nghĩa</th></tr>
+<tr><td><code>==</code></td><td>bằng</td><td><code>&amp;&amp;</code></td><td>VÀ: đúng khi cả hai đúng</td></tr>
+<tr><td><code>!=</code></td><td>khác</td><td><code>||</code></td><td>HOẶC: đúng khi ít nhất một vế đúng</td></tr>
+<tr><td><code>&gt;  &gt;=</code></td><td>lớn hơn, lớn hơn hoặc bằng</td><td><code>!</code></td><td>PHỦ ĐỊNH</td></tr>
+<tr><td><code>&lt;  &lt;=</code></td><td>nhỏ hơn, nhỏ hơn hoặc bằng</td><td></td><td></td></tr>
+</table>
+<pre><code>(gio &gt;= 6 &amp;&amp; gio &lt; 14)        /* gio thuoc ca sang          */
+(diem &lt; 0 || diem &gt; 10)       /* diem khong hop le          */
+!(tocDo &gt; gioiHan)            /* khong vuot toc do          */</code></pre>
+
+<h3>Ép kiểu (type casting)</h3>
+<p>Khi muốn chia hai số nguyên mà lấy kết quả thực, cần ép một toán hạng sang kiểu thực:</p>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int tong = 25, soNgay = 4;
+    printf("Sai : %.2f\n", (float)(tong / soNgay)); /* chia nguyen truoc: 6.00 */
+    printf("Dung: %.2f\n", (float)tong / soNgay);   /* 6.25 */
+    printf("Dung: %.2f\n", tong / 4.0);             /* 6.25 */
+    return 0;
+}</code></pre>
+<pre class="out">Sai : 6.00
+Dung: 6.25
+Dung: 6.25</pre>
+
+<h3>Thứ tự ưu tiên (từ cao xuống thấp)</h3>
+<ol>
+<li><code>( )</code> — ngoặc tròn</li>
+<li><code>!  ++  --  (kiểu)</code> — toán tử một ngôi</li>
+<li><code>*  /  %</code></li>
+<li><code>+  -</code></li>
+<li><code>&lt;  &lt;=  &gt;  &gt;=</code></li>
+<li><code>==  !=</code></li>
+<li><code>&amp;&amp;</code></li>
+<li><code>||</code></li>
+<li><code>=  +=  -=  ...</code> — gán</li>
+</ol>
+<div class="tip">Khi không chắc thứ tự ưu tiên, hãy dùng ngoặc tròn — vừa đúng vừa dễ đọc: <code>(a + b) / 2</code>.</div>
+
+<h2 id="vi-du">2.6. Ví dụ tổng hợp</h2>
+<p>Lập phiếu xử lý vi phạm, sử dụng đủ các kiểu dữ liệu đã học:</p>
+<pre><code>#include &lt;stdio.h&gt;
+#define MUC_PHAT 3.5   /* trieu dong / loi */
+
+int main() {
+    char bienSo[15];
+    char loaiXe;
+    int soLoi;
+    float tongPhat;
+
+    printf("Bien so: ");
+    scanf("%s", bienSo);
+    printf("Loai xe (M/O): ");
+    scanf(" %c", &amp;loaiXe);
+    printf("So loi: ");
+    scanf("%d", &amp;soLoi);
+
+    tongPhat = soLoi * MUC_PHAT;
+
+    printf("--- PHIEU XU LY ---\n");
+    printf("%-10s: %s\n", "Bien so", bienSo);
+    printf("%-10s: %c\n", "Loai xe", loaiXe);
+    printf("%-10s: %d\n", "So loi", soLoi);
+    printf("%-10s: %.2f trieu\n", "Tong phat", tongPhat);
+    return 0;
+}</code></pre>
+<pre class="out">Bien so: <i>29A12345</i>
+Loai xe (M/O): <i>O</i>
+So loi: <i>2</i>
+--- PHIEU XU LY ---
+Bien so   : 29A12345
+Loai xe   : O
+So loi    : 2
+Tong phat : 7.00 trieu</pre>
+
+<h2 id="tom-tat">Tóm tắt chương</h2>
+<ul>
+<li>Biến phải được khai báo kiểu trước khi dùng; nên khởi tạo giá trị ban đầu.</li>
+<li><code>int</code> – số nguyên (chú ý chia nguyên), <code>char</code> – một ký tự (mã ASCII), chuỗi – mảng char kết thúc <code>'\0'</code>, <code>float/double</code> – số thực (không chính xác tuyệt đối).</li>
+<li>Mỗi kiểu có đặc tả riêng: <code>%d %c %s %f %lf</code>; dùng <code>" %c"</code> khi đọc ký tự sau khi đọc số.</li>
+<li>Toán tử so sánh, logic cho kết quả 0/1; dùng ép kiểu khi cần kết quả thực.</li>
+</ul>
+<div class="hw"><b>Bài tập tương ứng:</b> Bài 1 (int), Bài 2 (char), Bài 3 (chuỗi), Bài 4 (float), Bài 5 (tổng hợp).</div>
+<div class="pager"><a href="chuong1.html">← Chương 1</a><a href="chuong3.html">Chương 3 →</a></div></main></div><script>
+document.querySelectorAll('pre > code').forEach(function(el){
+ var src=el.textContent, out='', re=/(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:\\.|[^"\\])*")|('(?:\\.|[^'\\])')|(^[ \t]*#[^\n]*)|\b(int|char|float|double|void|long|short|unsigned|const|if|else|switch|case|default|break|continue|for|while|do|return|sizeof|struct)\b|\b(FILE|NULL|EOF|time_t)\b|\b(\d+\.?\d*f?)\b/gm, last=0, m;
+ function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+ while((m=re.exec(src))){ out+=esc(src.slice(last,m.index));
+  var cls=m[1]?'c':(m[2]||m[3])?'s':m[4]?'p':m[5]?'k':m[6]?'t':'n';
+  out+='<span class="'+cls+'">'+esc(m[0])+'</span>'; last=re.lastIndex; }
+ el.innerHTML=out+esc(src.slice(last));
+});
+</script></body></html>

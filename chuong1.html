@@ -29,6 +29,50 @@ kbd{border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;padding:0 5p
 .card .no{color:var(--blue);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}.card h3{margin:4px 0 8px;color:var(--navy)}.card p{margin:0;color:var(--muted);font-size:14.5px}
 @media(max-width:900px){nav.toc{display:none}main{padding:20px}.wrap{padding:12px}}
 @media print{header,nav.toc,.pager{display:none}main{border:none}}
+
+/* ==== Minh hoa truc quan ==== */
+.analogy{background:#fff8e6;border-left:4px solid #e0a100;padding:12px 16px;border-radius:6px;margin:16px 0}
+.analogy>b:first-child{color:#8a6100}
+.viz{border:1px dashed #b9c8d8;border-radius:10px;padding:14px 18px;margin:18px 0;background:#fbfcfe}
+.viz .cap{font-weight:600;color:var(--navy);margin:0 0 10px;font-size:15px}
+.boxes{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;margin:6px 0}
+.vbox{display:inline-flex;flex-direction:column;align-items:center;font-size:13px;color:var(--muted)}
+.vbox .nm{font:600 14px Consolas,monospace;color:var(--navy);margin-bottom:4px}
+.vbox .v{min-width:70px;padding:10px 12px;border:2px solid var(--blue);border-radius:6px;background:#fff;font:600 17px Consolas,monospace;color:var(--ink);text-align:center}
+.vbox .ad{margin-top:4px;font-family:Consolas,monospace;font-size:12px}
+.vbox.hl .v{background:#fff1d6;border-color:#d9822b}
+.vbox.gray .v{border-color:#aab4bf;color:#8a949e;background:#f3f4f6}
+.cells{display:flex;flex-wrap:wrap;align-items:flex-start;margin:8px 0 8px 2px}
+.cell{display:flex;flex-direction:column;align-items:center}
+.cell .v{width:50px;height:42px;display:flex;align-items:center;justify-content:center;border:2px solid #7f9bbb;margin-left:-2px;background:#fff;font:600 15px Consolas,monospace;transition:background .3s}
+.cell .i{font:12px Consolas,monospace;color:var(--muted);margin-top:3px}
+.cell.hl .v{background:#fff1d6;border-color:#d9822b;position:relative;z-index:1}
+.cell.ok .v{background:#e3f3e7;border-color:#4a9a62;position:relative}
+.cell.bad .v{background:#fbe3e3;border-color:#c0392b;border-style:dashed}
+.cell.cmp .v{background:#dce9fb;border-color:var(--blue);position:relative;z-index:1}
+.cell.end .v{color:#c0392b}
+.arw{align-self:center;font-size:20px;color:var(--muted);padding:0 8px}
+table.trace th,table.trace td{text-align:center;font-family:Consolas,monospace}
+table.trace td.l{text-align:left;font-family:inherit}
+table.trace tr.cur td{background:#fff1d6}
+.btns{margin:8px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btns button{border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:6px;padding:5px 12px;font-size:14px;cursor:pointer}
+.btns button:hover{background:var(--blue);color:#fff}
+.btns span{color:var(--muted);font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:13px;font-weight:600;background:#eaf0f6;color:var(--navy)}
+.tag.g{background:#e3f3e7;color:#2d6a3e}.tag.r{background:#fbe3e3;color:#a12d22}.tag.o{background:#fff1d6;color:#8a5200}
+.anat div{display:flex;gap:14px;align-items:center;padding:8px 12px;border:1px solid var(--line);margin-top:-1px;flex-wrap:wrap}
+.anat code{min-width:200px;background:none;font-weight:600}.anat span{color:var(--muted);font-size:14.5px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:160px;padding:20px 0 22px}
+.bars div{flex:1;background:#b9cde3;border-radius:4px 4px 0 0;position:relative;font:12px Consolas,monospace;text-align:center}
+.bars div span{position:absolute;top:-17px;left:0;right:0}.bars div b{position:absolute;bottom:-19px;left:0;right:0;font-weight:400;color:var(--muted)}
+.bars div.max{background:#d9822b}
+.scale{display:flex;height:36px;border-radius:6px;overflow:hidden;font-size:13px;font-weight:600;color:#fff;text-align:center}
+.scale div{display:flex;align-items:center;justify-content:center}
+.stack div{border:2px solid #7f9bbb;border-radius:6px;padding:6px 10px;margin:4px 0;background:#fff;font:14px Consolas,monospace}
+@media print{.btns{display:none}table.trace tr{display:table-row!important}}
 </style></head><body>
 <header><span class="brand">LẬP TRÌNH C – Học viện Kỹ thuật và Công nghệ an ninh</span><a href="index.html">Trang chủ</a><a href="chuong1.html">Chương 1</a><a href="chuong2.html">Chương 2</a><a href="chuong3.html">Chương 3</a><a href="chuong4.html">Chương 4</a><a href="chuong5.html">Chương 5</a></header>
 <div class="wrap"><nav class="toc"><b>Nội dung</b><a href="#gioi-thieu">1.1. Giới thiệu ngôn ngữ C</a><a href="#bien-dich">1.2. Quá trình biên dịch một chương trình C</a><a href="#moi-truong">1.3. Môi trường lập trình</a><a href="#cau-truc">1.4. Cấu trúc một chương trình C</a><a href="#tu-vung">1.5. Bộ ký tự, từ khóa và định danh</a><a href="#vao-ra">1.6. Nhập và xuất dữ liệu cơ bản</a><a href="#loi">1.7. Các loại lỗi thường gặp</a><a href="#tom-tat">Tóm tắt chương</a></nav><main><h1>Chương 1. Tổng quan về ngôn ngữ C</h1><p class="sub">Lịch sử, đặc điểm, quá trình biên dịch, môi trường lập trình, cấu trúc chương trình, nhập xuất cơ bản, các loại lỗi.</p>
@@ -67,6 +111,7 @@ kbd{border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;padding:0 5p
 <li><b>Hợp dịch (assembling):</b> chuyển hợp ngữ thành mã máy, lưu ở tệp đối tượng.</li>
 <li><b>Liên kết (linking):</b> ghép mã đối tượng với mã của các hàm thư viện (như <code>printf</code>, <code>scanf</code>) để tạo tệp thực thi hoàn chỉnh.</li>
 </ol>
+<div class="analogy"><b>Hình dung:</b> biên dịch giống việc nhờ phiên dịch viên dịch trọn một bản báo cáo tiếng Việt sang tiếng Anh cho người nước ngoài đọc. (1) <b>Chuẩn bị</b>: gom đủ các tài liệu được dẫn chiếu (<code>#include</code>); (2) <b>Dịch</b>: câu nào sai ngữ pháp thì trả lại kèm số dòng để sửa; (3) <b>Đánh máy</b> bản dịch; (4) <b>Đóng tập</b> cùng các phụ lục có sẵn (thư viện) thành một quyển hoàn chỉnh. Máy tính chỉ “đọc” được quyển cuối cùng — tệp <code>.exe</code>.</div>
 <div class="note"><b>Lưu ý về đuôi tệp .c và .cpp:</b> tệp <code>.c</code> được dịch theo ngôn ngữ C, tệp <code>.cpp</code> được dịch theo C++. Do C++ gần như bao trùm C, các chương trình trong học phần (lưu dạng <code>.cpp</code> để thuận tiện với Dev-C++) vẫn viết hoàn toàn bằng cú pháp chuẩn của C và biên dịch đúng với cả hai loại trình biên dịch.</div>
 
 <h2 id="moi-truong">1.3. Môi trường lập trình</h2>
@@ -91,6 +136,13 @@ int main() {
     return 0;
 }</code></pre>
 <pre class="out">Xin chao Hoc vien Ky thuat va Cong nghe an ninh!</pre>
+<div class="viz"><p class="cap">Minh họa: chương trình C có bố cục cố định như một lá đơn</p>
+<div class="anat">
+<div style="background:#efe6fb"><code>#include &lt;stdio.h&gt;</code><span>① “Mượn dụng cụ”: nạp thư viện có sẵn các lệnh <code>printf</code>, <code>scanf</code></span></div>
+<div style="background:#e4efff"><code>int main() {</code><span>② Cửa vào: máy luôn bắt đầu chạy từ đây</span></div>
+<div style="background:#fff;padding-left:40px"><code>printf("...");</code><span>③ Các câu lệnh: chạy lần lượt từ trên xuống, mỗi lệnh kết thúc bằng dấu <b>;</b></span></div>
+<div style="background:#e4efff"><code>return 0;<br>}</code><span>④ Cửa ra: báo cho hệ điều hành “chạy xong, không có lỗi”</span></div>
+</div></div>
 <p>Giải thích từng thành phần:</p>
 <table>
 <tr><th>Thành phần</th><th>Ý nghĩa</th></tr>
@@ -117,6 +169,9 @@ int tinhVuot(int tocDo) { /* 5. Dinh nghia cac ham */
     return tocDo - GIOI_HAN;
 }</code></pre>
 <pre class="out">Vuot 15 km/h</pre>
+<div class="viz"><p class="cap">Minh họa: thứ tự máy thực hiện chương trình trên (không phải thứ tự viết)</p>
+<div class="flow"><div>Vào <code>main</code></div><span>→</span><div><code>tocDo = 75</code></div><span>→</span><div>Gọi <code>tinhVuot(75)</code><br><small>nhảy xuống phần ⑤</small></div><span>→</span><div><code>return 75 - 60</code><br><small>mang 15 quay về</small></div><span>→</span><div><code>printf</code> in<br><small>Vuot 15 km/h</small></div><span>→</span><div><code>return 0</code><br><small>kết thúc</small></div></div>
+<p style="margin:0;font-size:14.5px;color:var(--muted)">Phần ①, ②, ③ chỉ để “giới thiệu” cho trình biên dịch biết; máy thực sự bắt đầu chạy ở ④ <code>main</code>.</p></div>
 
 <h2 id="tu-vung">1.5. Bộ ký tự, từ khóa và định danh</h2>
 <h3>Bộ ký tự</h3>
@@ -157,6 +212,28 @@ int main() {
 }</code></pre>
 <pre class="out">Nhap so can bo cua doi: <i>12</i>
 Doi co 12 can bo.</pre>
+<div class="viz"><p class="cap">Minh họa: dữ liệu đi từ bàn phím, vào biến, rồi ra màn hình</p>
+<div class="boxes">
+<div class="vbox"><div class="nm">Bàn phím</div><div class="v">⌨ 12 ⏎</div><div class="ad">người dùng gõ</div></div>
+<div class="arw">→ <code>scanf</code> →</div>
+<div class="vbox hl"><div class="nm">soCanBo</div><div class="v">12</div><div class="ad">ô nhớ có địa chỉ &amp;soCanBo</div></div>
+<div class="arw">→ <code>printf</code> →</div>
+<div class="vbox"><div class="nm">Màn hình</div><div class="v" style="font-size:14px">Doi co 12 can bo.</div><div class="ad">%d được thay bằng 12</div></div>
+</div></div>
+<div class="analogy"><b>Hình dung:</b> <code>scanf</code> giống trực ban ghi số liệu được báo về vào <b>đúng ô</b> trong sổ — vì vậy phải cho biết địa chỉ ô bằng dấu <code>&amp;</code>. <code>printf</code> giống đọc một mẫu câu có chỗ trống: <code>"Doi co ___ can bo."</code>, mỗi <code>%d</code> là một chỗ trống, được điền lần lượt bằng giá trị các biến phía sau.</div>
+<p><b>Ví dụ đời thường:</b> nhập năm sinh, máy tính tuổi.</p>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int namSinh;
+
+    printf("Nhap nam sinh: ");
+    scanf("%d", &amp;namSinh);
+    printf("Nam 2026 ban %d tuoi.\n", 2026 - namSinh);
+    return 0;
+}</code></pre>
+<pre class="out">Nhap nam sinh: <i>2006</i>
+Nam 2026 ban 20 tuoi.</pre>
 <p><code>%d</code> là <b>đặc tả định dạng</b> cho số nguyên. Chương 2 sẽ trình bày đầy đủ các đặc tả cho từng kiểu dữ liệu.</p>
 
 <h2 id="loi">1.7. Các loại lỗi thường gặp</h2>
@@ -167,6 +244,16 @@ Doi co 12 can bo.</pre>
 <tr><td>Lỗi khi chạy (runtime error)</td><td>Dịch được nhưng chương trình bị dừng đột ngột.</td><td>Chia cho 0, quên <code>&amp;</code> trong <code>scanf</code>.</td></tr>
 <tr><td>Lỗi logic</td><td>Chương trình chạy nhưng cho kết quả sai.</td><td>Dùng công thức sai, điều kiện sai.</td></tr>
 </table>
+<div class="viz"><p class="cap">Minh họa: đọc thông báo lỗi của trình biên dịch</p>
+<pre><code>1  #include &lt;stdio.h&gt;
+2  int main() {
+3      int x = 5
+4      printf("%d\n", x);
+5      return 0;
+6  }</code></pre>
+<pre class="out">bai1.c: In function 'main':
+bai1.c:4:5: error: expected ',' or ';' before 'printf'</pre>
+<p style="margin:0">Thông báo chỉ vào <span class="tag o">dòng 4</span> nhưng chỗ thực sự thiếu dấu <code>;</code> là <span class="tag r">cuối dòng 3</span>: trình biên dịch chỉ “phát hiện” ra thiếu khi đọc tới lệnh tiếp theo. Cách đọc: <i>bai1.c</i> (tên tệp) : <i>4</i> (dòng) : <i>5</i> (cột) : <i>error</i> (loại) : nội dung lỗi.</p></div>
 <div class="tip"><b>Kinh nghiệm:</b> đọc thông báo lỗi từ <b>lỗi đầu tiên</b>; nhiều lỗi phía sau chỉ là hệ quả. Thông báo lỗi thường chỉ ra dòng ngay sau vị trí thực sự bị thiếu dấu <code>;</code>.</div>
 
 <h2 id="tom-tat">Tóm tắt chương</h2>
@@ -186,4 +273,15 @@ document.querySelectorAll('pre > code').forEach(function(el){
   out+='<span class="'+cls+'">'+esc(m[0])+'</span>'; last=re.lastIndex; }
  el.innerHTML=out+esc(src.slice(last));
 });
+</script><script>
+/* ==== Minh hoa: bang chay tung buoc, hoat hinh sap xep ==== */
+(function(){
+function ctl(after,n,show){var b=document.createElement('div');b.className='btns';b.innerHTML='<button type="button">◀ Lùi</button><button type="button">Bước tiếp ▶</button><button type="button">Từ đầu</button><button type="button">Hiện hết</button><span></span>';after.parentNode.insertBefore(b,after.nextSibling);var k=0,bt=b.querySelectorAll('button'),lb=b.querySelector('span');function go(x){k=Math.max(0,Math.min(n-1,x));show(k);lb.textContent='Bước '+(k+1)+' / '+n;}bt[0].onclick=function(){go(k-1)};bt[1].onclick=function(){go(k+1)};bt[2].onclick=function(){go(0)};bt[3].onclick=function(){go(n-1)};go(0);}
+document.querySelectorAll('table.trace.step').forEach(function(t){var r=[].slice.call(t.querySelectorAll('tr')).filter(function(x){return x.querySelector('td')});ctl(t,r.length,function(k){r.forEach(function(x,i){x.style.display=i<=k?'':'none';x.classList.toggle('cur',i==k)})});});
+document.querySelectorAll('.bubble').forEach(function(w){var x=w.getAttribute('data-arr').split(',').map(Number),desc=w.getAttribute('data-order')=='desc',n=x.length,S=[{a:x.slice(),j:-1,f:n+1,m:'Mảng ban đầu. Bấm “Bước tiếp” để xem từng phép so sánh.'}];
+for(var i=0;i<n-1;i++){for(var j=0;j<n-1-i;j++){var sw=desc?x[j]<x[j+1]:x[j]>x[j+1];S.push({a:x.slice(),j:j,f:n-i,m:'Lượt i = '+i+', j = '+j+': so sánh a['+j+'] = '+x[j]+' với a['+(j+1)+'] = '+x[j+1]+(sw?' → sai thứ tự, ĐỔI CHỖ':' → đúng thứ tự, giữ nguyên')});if(sw){var t=x[j];x[j]=x[j+1];x[j+1]=t;}}}
+S.push({a:x.slice(),j:-1,f:0,m:'Hoàn tất: mảng đã sắp xếp '+(desc?'giảm':'tăng')+' dần (ô xanh lá là các phần tử đã về đúng chỗ).'});
+var box=document.createElement('div'),msg=document.createElement('p');box.className='cells';msg.style.margin='6px 0';w.appendChild(box);w.appendChild(msg);
+ctl(msg,S.length,function(k){var s=S[k];box.innerHTML=s.a.map(function(v,i){var c=(i==s.j||i==s.j+1)?'cmp':(i>=s.f?'ok':'');return '<div class="cell '+c+'"><div class="v">'+v+'</div><div class="i">['+i+']</div></div>'}).join('');msg.textContent=s.m;});});
+})();
 </script></body></html>

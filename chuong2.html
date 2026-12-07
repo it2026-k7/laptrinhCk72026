@@ -75,7 +75,7 @@ table.trace tr.cur td{background:#fff1d6}
 @media print{.btns{display:none}table.trace tr{display:table-row!important}}
 </style></head><body>
 <header><span class="brand">LẬP TRÌNH C – Học viện Kỹ thuật và Công nghệ an ninh</span><a href="index.html">Trang chủ</a><a href="chuong1.html">Chương 1</a><a href="chuong2.html">Chương 2</a><a href="chuong3.html">Chương 3</a><a href="chuong4.html">Chương 4</a><a href="chuong5.html">Chương 5</a></header>
-<div class="wrap"><nav class="toc"><b>Nội dung</b><a href="#bien">2.1. Biến</a><a href="#kieu">2.2. Các kiểu dữ liệu cơ bản</a><a href="#hang">2.3. Hằng</a><a href="#dinh-dang">2.4. Nhập xuất có định dạng</a><a href="#toan-tu">2.5. Toán tử và biểu thức</a><a href="#vi-du">2.6. Ví dụ tổng hợp</a><a href="#tom-tat">Tóm tắt chương</a></nav><main><h1>Chương 2. Biến và kiểu dữ liệu</h1><p class="sub">Biến, hằng, các kiểu int, char, chuỗi, float/double, nhập xuất có định dạng, toán tử, ép kiểu.</p>
+<div class="wrap"><nav class="toc"><b>Nội dung</b><a href="#bien">2.1. Biến</a><a href="#kieu">2.2. Các kiểu dữ liệu cơ bản</a><a href="#fgets">&nbsp;&nbsp;2.2.4. Nhập chuỗi bằng fgets</a><a href="#hang">2.3. Hằng</a><a href="#dinh-dang">2.4. Nhập xuất có định dạng</a><a href="#toan-tu">2.5. Toán tử và biểu thức</a><a href="#vi-du">2.6. Ví dụ tổng hợp</a><a href="#tom-tat">Tóm tắt chương</a></nav><main><h1>Chương 2. Biến và kiểu dữ liệu</h1><p class="sub">Biến, hằng, các kiểu int, char, chuỗi, float/double, nhập xuất có định dạng, toán tử, ép kiểu.</p>
 <h2 id="bien">2.1. Biến</h2>
 <p><b>Biến</b> là một vùng nhớ được đặt tên, dùng để lưu dữ liệu mà giá trị có thể thay đổi trong khi chương trình chạy. Mỗi biến có: <b>tên</b>, <b>kiểu dữ liệu</b> (quyết định kích thước vùng nhớ và loại giá trị lưu được), <b>giá trị</b> và <b>địa chỉ</b> trong bộ nhớ.</p>
 <p>Cú pháp khai báo:</p>
@@ -187,9 +187,137 @@ Bien so: 29A12345, gom 8 ky tu</pre>
 <div class="viz"><p class="cap">Minh họa: mảng <code>bienSo[15]</code> sau khi nhập 29A12345</p>
 <div class="cells"><div class="cell ok"><div class="v">2</div><div class="i">[0]</div></div><div class="cell ok"><div class="v">9</div><div class="i">[1]</div></div><div class="cell ok"><div class="v">A</div><div class="i">[2]</div></div><div class="cell ok"><div class="v">1</div><div class="i">[3]</div></div><div class="cell ok"><div class="v">2</div><div class="i">[4]</div></div><div class="cell ok"><div class="v">3</div><div class="i">[5]</div></div><div class="cell ok"><div class="v">4</div><div class="i">[6]</div></div><div class="cell ok"><div class="v">5</div><div class="i">[7]</div></div><div class="cell end"><div class="v">\0</div><div class="i">[8]</div></div><div class="cell bad"><div class="v">?</div><div class="i">[9]</div></div><div class="cell bad"><div class="v">?</div><div class="i">[10]</div></div><div class="cell bad"><div class="v">?</div><div class="i">[11]</div></div><div class="cell bad"><div class="v">?</div><div class="i">[12]</div></div><div class="cell bad"><div class="v">?</div><div class="i">[13]</div></div><div class="cell bad"><div class="v">?</div><div class="i">[14]</div></div></div>
 <p style="margin:4px 0 0"><span class="tag g">8 ô xanh</span> là ký tự thật — <code>strlen</code> đếm được 8. <span class="tag r">\0</span> là “dấu chấm hết” do máy tự thêm. Các ô còn lại chưa dùng. Vì cần chỗ cho <code>\0</code>, mảng 15 ô chỉ chứa tối đa 14 ký tự.</p></div>
-<div class="note"><code>scanf("%s", ...)</code> chỉ đọc đến dấu cách đầu tiên. Muốn đọc cả dòng có dấu cách (họ tên, địa chỉ) dùng <code>fgets()</code> — trình bày chi tiết ở Chương 5 và <b>Bài 3</b>.</div>
+<div class="note"><code>scanf("%s", ...)</code> chỉ đọc đến dấu cách đầu tiên. Muốn đọc cả dòng có dấu cách (họ tên, địa chỉ) dùng <code>fgets()</code> — xem mục <a href="#fgets">2.2.4</a> ngay dưới đây và <b>Bài 3</b>.</div>
 
-<h3>2.2.4. Kiểu số thực <code>float</code> và <code>double</code></h3>
+<h3 id="fgets">2.2.4. Nhập chuỗi có dấu cách bằng <code>fgets</code></h3>
+<p><code>scanf("%s", ...)</code> dừng đọc ngay khi gặp dấu cách, nên không nhập được họ tên hay địa chỉ. Để đọc <b>cả một dòng</b>, dùng hàm <code>fgets</code> (thư viện <code>stdio.h</code>):</p>
+<pre><code>fgets(ten_chuoi, kich_thuoc, stdin);</code></pre>
+<ul>
+<li><code>ten_chuoi</code>: mảng ký tự nhận dữ liệu (không có dấu <code>&amp;</code>).</li>
+<li><code>kich_thuoc</code>: số ô của mảng, thường viết <code>sizeof(ten_chuoi)</code>. Hàm đọc <b>tối đa kich_thuoc − 1</b> ký tự, chừa 1 ô cho <code>'\0'</code> — vì thế <b>không bao giờ tràn mảng</b>.</li>
+<li><code>stdin</code>: đọc từ bàn phím (standard input). Ở Chương 5, thay <code>stdin</code> bằng một tệp để đọc từng dòng của tệp.</li>
+<li>Hàm dừng khi gặp phím <kbd>Enter</kbd> và <b>giữ luôn ký tự <code>'\n'</code></b> trong chuỗi (nếu còn chỗ).</li>
+</ul>
+<div class="grid2">
+<div class="viz"><p class="cap">Dùng <code>scanf("%s")</code></p>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    char hoTen[30];
+
+    printf("Nhap ho ten: ");
+    scanf("%s", hoTen);
+    printf("Doc duoc: [%s]\n", hoTen);
+    return 0;
+}</code></pre>
+<pre class="out">Nhap ho ten: <i>Nguyen Van An</i>
+Doc duoc: [Nguyen]</pre>
+<span class="tag r">mất “Van An”</span> — phần này vẫn nằm lại trong bộ đệm.</div>
+<div class="viz"><p class="cap">Dùng <code>fgets</code></p>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    char hoTen[30];
+
+    printf("Nhap ho ten: ");
+    fgets(hoTen, sizeof(hoTen), stdin);
+    printf("Doc duoc: [%s]\n", hoTen);
+    return 0;
+}</code></pre>
+<pre class="out">Nhap ho ten: <i>Nguyen Van An</i>
+Doc duoc: [Nguyen Van An
+]</pre>
+<span class="tag g">đọc đủ cả dòng</span> nhưng dấu <code>]</code> bị đẩy xuống dòng dưới — vì trong chuỗi còn <code>'\n'</code>.</div>
+</div>
+
+<h4>Xóa ký tự Enter mà fgets để lại</h4>
+<div class="viz"><p class="cap">Minh họa: mảng <code>hoTen</code> sau lệnh fgets</p>
+<div class="cells"><div class="cell ok"><div class="v">N</div><div class="i">[0]</div></div><div class="cell ok"><div class="v">g</div><div class="i">[1]</div></div><div class="cell ok"><div class="v">u</div><div class="i">[2]</div></div><div class="cell ok"><div class="v">y</div><div class="i">[3]</div></div><div class="cell ok"><div class="v">e</div><div class="i">[4]</div></div><div class="cell ok"><div class="v">n</div><div class="i">[5]</div></div><div class="cell ok"><div class="v">␣</div><div class="i">[6]</div></div><div class="cell ok"><div class="v">V</div><div class="i">[7]</div></div><div class="cell ok"><div class="v">a</div><div class="i">[8]</div></div><div class="cell ok"><div class="v">n</div><div class="i">[9]</div></div><div class="cell ok"><div class="v">␣</div><div class="i">[10]</div></div><div class="cell ok"><div class="v">A</div><div class="i">[11]</div></div><div class="cell ok"><div class="v">n</div><div class="i">[12]</div></div><div class="cell hl"><div class="v">\n</div><div class="i">[13]</div></div><div class="cell end"><div class="v">\0</div><div class="i">[14]</div></div></div>
+<p style="margin:4px 0 0"><span class="tag o">\n</span> ở ô [13] là phím Enter người dùng vừa gõ. Nếu để nguyên, khi in sẽ bị xuống dòng thừa, khi so sánh <code>strcmp(hoTen, "Nguyen Van An")</code> sẽ cho kết quả <b>khác nhau</b>, và <code>strlen</code> sẽ ra 14 thay vì 13.</p></div>
+<p>Cách xóa: tìm vị trí của <code>'\n'</code> rồi ghi đè bằng <code>'\0'</code> (cần <code>#include &lt;string.h&gt;</code>):</p>
+<pre><code>hoTen[strcspn(hoTen, "\n")] = '\0';   /* strcspn tra ve vi tri cua '\n' (13) */</code></pre>
+<p>Nếu chuỗi không có <code>'\n'</code>, <code>strcspn</code> trả về độ dài chuỗi, tức là vị trí của <code>'\0'</code> sẵn có — lệnh trên vẫn an toàn.</p>
+
+<h4>Bộ đệm bàn phím và lỗi “bị bỏ qua lượt nhập”</h4>
+<div class="analogy"><b>Hình dung:</b> những gì ta gõ không đi thẳng vào biến mà được đặt lên một <b>băng chuyền</b> (bộ đệm bàn phím), kể cả phím Enter (<code>'\n'</code>). Mỗi lệnh nhập lấy hàng từ đầu băng chuyền: <code>scanf("%d")</code> chỉ lấy các chữ số và <b>để lại</b> <code>'\n'</code>; <code>fgets</code> lấy mọi thứ cho đến hết <code>'\n'</code>. Nếu băng chuyền còn sót <code>'\n'</code>, lệnh <code>fgets</code> tiếp theo nhặt ngay ký tự đó và kết thúc — người dùng chưa kịp gõ gì.</div>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int tuoi;
+    char hoTen[30];
+
+    printf("Nhap tuoi: ");
+    scanf("%d", &amp;tuoi);
+    printf("Nhap ho ten: ");
+    fgets(hoTen, sizeof(hoTen), stdin);   /* LOI: bi bo qua */
+    printf("Tuoi %d, ho ten [%s]\n", tuoi, hoTen);
+    return 0;
+}</code></pre>
+<pre class="out">Nhap tuoi: <i>20</i>
+Nhap ho ten: Tuoi 20, ho ten [
+]</pre>
+<div class="viz"><p class="cap">Chạy từng bước: theo dõi bộ đệm bàn phím (bấm “Bước tiếp”)</p>
+<table class="trace step"><tr><th>Bước</th><th>Bộ đệm bàn phím</th><th>Biến nhận được</th></tr>
+<tr><td class="l">Người dùng gõ 20 rồi Enter</td><td>[ 2 ][ 0 ][ \n ]</td><td>–</td></tr>
+<tr><td class="l"><code>scanf("%d", &amp;tuoi)</code> lấy chữ số</td><td>[ \n ] ← còn sót</td><td>tuoi = 20</td></tr>
+<tr><td class="l"><code>fgets</code> nhặt ngay <code>\n</code> rồi dừng</td><td>[ ] trống</td><td>hoTen = "\n" (rỗng)</td></tr>
+<tr><td class="l">Kết quả</td><td colspan="2">Chương trình không dừng chờ nhập họ tên</td></tr></table></div>
+
+<h4>Cách xóa (clear) bộ đệm phím Enter</h4>
+<p>Sau mỗi lệnh <code>scanf</code> đọc số, nếu lệnh nhập tiếp theo là <code>fgets</code>, hãy “dọn” bộ đệm đến hết dòng:</p>
+<pre><code>int c;
+while ((c = getchar()) != '\n' &amp;&amp; c != EOF);   /* doc bo tung ky tu den het dong */</code></pre>
+<table>
+<tr><th>Cách làm</th><th>Đánh giá</th></tr>
+<tr><td><code>while ((c = getchar()) != '\n' &amp;&amp; c != EOF);</code></td><td><span class="tag g">Nên dùng</span> Bỏ mọi ký tự còn sót đến hết dòng, kể cả khi người dùng lỡ gõ <code>20 abc⏎</code>.</td></tr>
+<tr><td><code>getchar();</code></td><td><span class="tag o">Tạm được</span> Chỉ bỏ <b>một</b> ký tự; đúng khi người dùng gõ chính xác <code>20⏎</code>, sai nếu có dấu cách thừa phía sau.</td></tr>
+<tr><td><code>scanf(" %c", &amp;c);</code></td><td><span class="tag o">Chỉ cho ký tự</span> Dấu cách trước <code>%c</code> bỏ qua khoảng trắng và Enter (xem mục 2.4). Không áp dụng được cho <code>fgets</code>.</td></tr>
+<tr><td><code>fflush(stdin);</code></td><td><span class="tag r">Không dùng</span> Theo chuẩn C, <code>fflush</code> chỉ dùng cho luồng xuất; với <code>stdin</code> là hành vi không xác định — có trình biên dịch chạy được, có trình biên dịch không.</td></tr>
+</table>
+<p>Chương trình đã sửa đúng:</p>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    int tuoi, c;
+    char hoTen[30];
+
+    printf("Nhap tuoi: ");
+    scanf("%d", &amp;tuoi);
+    while ((c = getchar()) != '\n' &amp;&amp; c != EOF);   /* 1. don bo dem */
+
+    printf("Nhap ho ten: ");
+    fgets(hoTen, sizeof(hoTen), stdin);
+    hoTen[strcspn(hoTen, "\n")] = '\0';              /* 2. xoa '\n' cuoi chuoi */
+
+    printf("Tuoi %d, ho ten [%s]\n", tuoi, hoTen);
+    return 0;
+}</code></pre>
+<pre class="out">Nhap tuoi: <i>20</i>
+Nhap ho ten: <i>Nguyen Van An</i>
+Tuoi 20, ho ten [Nguyen Van An]</pre>
+<div class="tip"><b>Công thức nhớ nhanh:</b> “<b>scanf số xong → dọn bộ đệm</b>; <b>fgets xong → xóa \n</b>”.</div>
+<div class="note"><b>Khi người dùng gõ dài hơn mảng:</b> <code>fgets</code> chỉ lấy vừa đủ chỗ, phần thừa (cùng <code>'\n'</code>) vẫn nằm trên băng chuyền và sẽ “nhảy” vào lệnh nhập tiếp theo. Nhận biết: trong chuỗi <b>không có</b> <code>'\n'</code>.
+<pre><code>fgets(hoTen, sizeof(hoTen), stdin);
+if (strchr(hoTen, '\n') == NULL) {            /* nhap qua dai */
+    while ((c = getchar()) != '\n' &amp;&amp; c != EOF);  /* bo phan thua */
+} else {
+    hoTen[strcspn(hoTen, "\n")] = '\0';       /* binh thuong: xoa '\n' */
+}</code></pre></div>
+
+<h4>So sánh scanf và fgets khi nhập chuỗi</h4>
+<table>
+<tr><th>Tiêu chí</th><th><code>scanf("%s", s)</code></th><th><code>fgets(s, sizeof(s), stdin)</code></th></tr>
+<tr><td>Chuỗi có dấu cách</td><td>Không đọc được — dừng ở dấu cách đầu tiên</td><td>Đọc được cả dòng</td></tr>
+<tr><td>Khoảng trắng ở đầu</td><td>Tự bỏ qua</td><td>Giữ nguyên</td></tr>
+<tr><td>Giới hạn độ dài</td><td>Không giới hạn → có thể <b>tràn mảng</b> (trừ khi viết <code>%29s</code>)</td><td>Có giới hạn → <b>an toàn</b></td></tr>
+<tr><td>Phím Enter <code>'\n'</code></td><td>Để lại trong bộ đệm</td><td>Lấy vào cuối chuỗi → cần xóa</td></tr>
+<tr><td>Dùng sau <code>scanf</code> số</td><td>Không bị ảnh hưởng (tự bỏ <code>'\n'</code> ở đầu)</td><td>Phải dọn bộ đệm trước</td></tr>
+<tr><td>Phù hợp</td><td>Chuỗi một từ: biển số, mã số, mật khẩu</td><td>Họ tên, địa chỉ, nội dung, câu văn</td></tr>
+</table>
+<div class="warn">Không dùng hàm <code>gets()</code> để đọc chuỗi: hàm không giới hạn độ dài nên rất dễ gây tràn bộ đệm và đã bị loại khỏi chuẩn C11.</div>
+
+<h3>2.2.5. Kiểu số thực <code>float</code> và <code>double</code></h3>
 <p>Lưu số có phần thập phân, dùng dấu chấm: <code>3.5</code>, <code>0.25</code>, <code>1.5e3</code> (= 1500). Mặc định một hằng số thực như <code>0.4</code> có kiểu <code>double</code>; thêm hậu tố <code>f</code> (<code>0.4f</code>) để có kiểu <code>float</code>.</p>
 <pre><code>#include &lt;stdio.h&gt;
 
@@ -354,6 +482,7 @@ Tong phat : 7.00 trieu</pre>
 <ul>
 <li>Biến phải được khai báo kiểu trước khi dùng; nên khởi tạo giá trị ban đầu.</li>
 <li><code>int</code> – số nguyên (chú ý chia nguyên), <code>char</code> – một ký tự (mã ASCII), chuỗi – mảng char kết thúc <code>'\0'</code>, <code>float/double</code> – số thực (không chính xác tuyệt đối).</li>
+<li>Chuỗi có dấu cách: dùng <code>fgets</code> rồi xóa <code>'\n'</code> bằng <code>s[strcspn(s, "\n")] = '\0';</code>. Sau <code>scanf</code> đọc số, phải dọn bộ đệm (<code>while ((c = getchar()) != '\n' &amp;&amp; c != EOF);</code>) trước khi gọi <code>fgets</code>.</li>
 <li>Mỗi kiểu có đặc tả riêng: <code>%d %c %s %f %lf</code>; dùng <code>" %c"</code> khi đọc ký tự sau khi đọc số.</li>
 <li>Toán tử so sánh, logic cho kết quả 0/1; dùng ép kiểu khi cần kết quả thực.</li>
 </ul>

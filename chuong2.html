@@ -29,6 +29,50 @@ kbd{border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;padding:0 5p
 .card .no{color:var(--blue);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}.card h3{margin:4px 0 8px;color:var(--navy)}.card p{margin:0;color:var(--muted);font-size:14.5px}
 @media(max-width:900px){nav.toc{display:none}main{padding:20px}.wrap{padding:12px}}
 @media print{header,nav.toc,.pager{display:none}main{border:none}}
+
+/* ==== Minh hoa truc quan ==== */
+.analogy{background:#fff8e6;border-left:4px solid #e0a100;padding:12px 16px;border-radius:6px;margin:16px 0}
+.analogy>b:first-child{color:#8a6100}
+.viz{border:1px dashed #b9c8d8;border-radius:10px;padding:14px 18px;margin:18px 0;background:#fbfcfe}
+.viz .cap{font-weight:600;color:var(--navy);margin:0 0 10px;font-size:15px}
+.boxes{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;margin:6px 0}
+.vbox{display:inline-flex;flex-direction:column;align-items:center;font-size:13px;color:var(--muted)}
+.vbox .nm{font:600 14px Consolas,monospace;color:var(--navy);margin-bottom:4px}
+.vbox .v{min-width:70px;padding:10px 12px;border:2px solid var(--blue);border-radius:6px;background:#fff;font:600 17px Consolas,monospace;color:var(--ink);text-align:center}
+.vbox .ad{margin-top:4px;font-family:Consolas,monospace;font-size:12px}
+.vbox.hl .v{background:#fff1d6;border-color:#d9822b}
+.vbox.gray .v{border-color:#aab4bf;color:#8a949e;background:#f3f4f6}
+.cells{display:flex;flex-wrap:wrap;align-items:flex-start;margin:8px 0 8px 2px}
+.cell{display:flex;flex-direction:column;align-items:center}
+.cell .v{width:50px;height:42px;display:flex;align-items:center;justify-content:center;border:2px solid #7f9bbb;margin-left:-2px;background:#fff;font:600 15px Consolas,monospace;transition:background .3s}
+.cell .i{font:12px Consolas,monospace;color:var(--muted);margin-top:3px}
+.cell.hl .v{background:#fff1d6;border-color:#d9822b;position:relative;z-index:1}
+.cell.ok .v{background:#e3f3e7;border-color:#4a9a62;position:relative}
+.cell.bad .v{background:#fbe3e3;border-color:#c0392b;border-style:dashed}
+.cell.cmp .v{background:#dce9fb;border-color:var(--blue);position:relative;z-index:1}
+.cell.end .v{color:#c0392b}
+.arw{align-self:center;font-size:20px;color:var(--muted);padding:0 8px}
+table.trace th,table.trace td{text-align:center;font-family:Consolas,monospace}
+table.trace td.l{text-align:left;font-family:inherit}
+table.trace tr.cur td{background:#fff1d6}
+.btns{margin:8px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btns button{border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:6px;padding:5px 12px;font-size:14px;cursor:pointer}
+.btns button:hover{background:var(--blue);color:#fff}
+.btns span{color:var(--muted);font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:13px;font-weight:600;background:#eaf0f6;color:var(--navy)}
+.tag.g{background:#e3f3e7;color:#2d6a3e}.tag.r{background:#fbe3e3;color:#a12d22}.tag.o{background:#fff1d6;color:#8a5200}
+.anat div{display:flex;gap:14px;align-items:center;padding:8px 12px;border:1px solid var(--line);margin-top:-1px;flex-wrap:wrap}
+.anat code{min-width:200px;background:none;font-weight:600}.anat span{color:var(--muted);font-size:14.5px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:160px;padding:20px 0 22px}
+.bars div{flex:1;background:#b9cde3;border-radius:4px 4px 0 0;position:relative;font:12px Consolas,monospace;text-align:center}
+.bars div span{position:absolute;top:-17px;left:0;right:0}.bars div b{position:absolute;bottom:-19px;left:0;right:0;font-weight:400;color:var(--muted)}
+.bars div.max{background:#d9822b}
+.scale{display:flex;height:36px;border-radius:6px;overflow:hidden;font-size:13px;font-weight:600;color:#fff;text-align:center}
+.scale div{display:flex;align-items:center;justify-content:center}
+.stack div{border:2px solid #7f9bbb;border-radius:6px;padding:6px 10px;margin:4px 0;background:#fff;font:14px Consolas,monospace}
+@media print{.btns{display:none}table.trace tr{display:table-row!important}}
 </style></head><body>
 <header><span class="brand">LẬP TRÌNH C – Học viện Kỹ thuật và Công nghệ an ninh</span><a href="index.html">Trang chủ</a><a href="chuong1.html">Chương 1</a><a href="chuong2.html">Chương 2</a><a href="chuong3.html">Chương 3</a><a href="chuong4.html">Chương 4</a><a href="chuong5.html">Chương 5</a></header>
 <div class="wrap"><nav class="toc"><b>Nội dung</b><a href="#bien">2.1. Biến</a><a href="#kieu">2.2. Các kiểu dữ liệu cơ bản</a><a href="#hang">2.3. Hằng</a><a href="#dinh-dang">2.4. Nhập xuất có định dạng</a><a href="#toan-tu">2.5. Toán tử và biểu thức</a><a href="#vi-du">2.6. Ví dụ tổng hợp</a><a href="#tom-tat">Tóm tắt chương</a></nav><main><h1>Chương 2. Biến và kiểu dữ liệu</h1><p class="sub">Biến, hằng, các kiểu int, char, chuỗi, float/double, nhập xuất có định dạng, toán tử, ép kiểu.</p>
@@ -45,6 +89,17 @@ char loaiXe = 'M';
 int ngay, thang, nam;      /* khai bao nhieu bien cung kieu */</code></pre>
 <div class="warn"><b>Chú ý:</b> biến cục bộ chưa khởi tạo mang <b>giá trị rác</b> (giá trị ngẫu nhiên còn sót trong bộ nhớ). Luôn gán giá trị ban đầu cho các biến dùng để cộng dồn, đếm: <code>int tong = 0, dem = 0;</code></div>
 
+<div class="analogy"><b>Hình dung:</b> biến giống một <b>chiếc hộp dán nhãn</b> trong tủ đồ. <i>Nhãn</i> là tên biến; <i>loại hộp</i> là kiểu dữ liệu (hộp nhỏ chỉ vừa một ký tự, hộp lớn đựng được số thực); <i>đồ trong hộp</i> là giá trị; <i>số ngăn tủ</i> là địa chỉ. Gán giá trị mới = bỏ đồ cũ ra, cho đồ mới vào — hộp chỉ giữ <b>một</b> giá trị tại một thời điểm.</div>
+<div class="viz"><p class="cap">Minh họa: các biến trong ví dụ trên nằm trong bộ nhớ</p>
+<div class="boxes">
+<div class="vbox"><div class="nm">soXe</div><div class="v">7</div><div class="ad">int · 4 byte</div></div>
+<div class="vbox"><div class="nm">vanToc</div><div class="v">60.5</div><div class="ad">float · 4 byte</div></div>
+<div class="vbox"><div class="nm">loaiXe</div><div class="v">'M'</div><div class="ad">char · 1 byte</div></div>
+<div class="vbox gray"><div class="nm">soCanBo</div><div class="v">-8519?</div><div class="ad">chưa gán → giá trị rác</div></div>
+</div>
+<p style="margin:12px 0 4px">Gán lại giá trị: <code>soXe = soXe + 2;</code> — máy lấy giá trị cũ (7), cộng 2, rồi cất kết quả vào lại chính hộp đó:</p>
+<div class="boxes"><div class="vbox"><div class="nm">soXe (trước)</div><div class="v">7</div></div><div class="arw">→ 7 + 2 →</div><div class="vbox hl"><div class="nm">soXe (sau)</div><div class="v">9</div></div></div>
+</div>
 <h2 id="kieu">2.2. Các kiểu dữ liệu cơ bản</h2>
 <table>
 <tr><th>Kiểu</th><th>Kích thước thường gặp</th><th>Phạm vi giá trị</th><th>Ví dụ sử dụng</th></tr>
@@ -83,6 +138,13 @@ int main() {
 <pre class="out">45 / 7 = 6
 45 % 7 = 3</pre>
 <p>Ứng dụng: 45 cán bộ, xe 7 chỗ → 6 xe đầy, còn dư 3 người (xem <b>Bài 1</b>).</p>
+<div class="viz"><p class="cap">Minh họa: 45 người xếp lên xe 7 chỗ</p>
+<div class="boxes">
+<div class="vbox"><div class="nm">Xe 1</div><div class="v">7 người</div></div><div class="vbox"><div class="nm">Xe 2</div><div class="v">7 người</div></div><div class="vbox"><div class="nm">Xe 3</div><div class="v">7 người</div></div><div class="vbox"><div class="nm">Xe 4</div><div class="v">7 người</div></div><div class="vbox"><div class="nm">Xe 5</div><div class="v">7 người</div></div><div class="vbox"><div class="nm">Xe 6</div><div class="v">7 người</div></div>
+<div class="vbox hl"><div class="nm">Còn lại</div><div class="v">3 người</div></div>
+</div>
+<p style="margin:10px 0 0"><span class="tag">45 / 7 = 6</span> đếm số xe đầy &nbsp; <span class="tag o">45 % 7 = 3</span> đếm số người còn dư &nbsp; Kiểm tra: 6 × 7 + 3 = 45.</p>
+<p style="margin:6px 0 0">Ví dụ đời thường khác: đổi <b>135 phút</b> → <code>135 / 60</code> = 2 giờ và <code>135 % 60</code> = 15 phút; số chẵn/lẻ: <code>n % 2 == 0</code> là chẵn.</p></div>
 
 <h3>2.2.2. Kiểu ký tự <code>char</code></h3>
 <p>Một biến <code>char</code> lưu <b>một</b> ký tự, đặt trong dấu nháy đơn: <code>'A'</code>, <code>'7'</code>, <code>'@'</code>. Thực chất máy lưu <b>mã ASCII</b> của ký tự (một số nguyên), vì vậy có thể in ở dạng ký tự (<code>%c</code>) hoặc dạng số (<code>%d</code>) và có thể làm phép tính.</p>
@@ -102,6 +164,9 @@ int main() {
 <pre class="out">Ky tu: b, ma ASCII: 98
 Chu hoa: B
 Ky tu ke tiep: c</pre>
+<div class="viz"><p class="cap">Minh họa: máy lưu ký tự bằng con số (mã ASCII) — chữ hoa và chữ thường cách nhau đúng 32</p>
+<div class="cells"><div class="cell"><div class="v">a</div><div class="i">97</div></div><div class="cell"><div class="v">b</div><div class="i">98</div></div><div class="cell"><div class="v">c</div><div class="i">99</div></div><div class="cell"><div class="v">d</div><div class="i">100</div></div><div class="cell"><div class="v">e</div><div class="i">101</div></div><div class="arw">− 32 →</div><div class="cell"><div class="v">A</div><div class="i">65</div></div><div class="cell"><div class="v">B</div><div class="i">66</div></div><div class="cell"><div class="v">C</div><div class="i">67</div></div><div class="cell"><div class="v">D</div><div class="i">68</div></div><div class="cell"><div class="v">E</div><div class="i">69</div></div></div>
+<p style="margin:4px 0 0">Số nhỏ dưới mỗi ô là mã ASCII. Vì thế <code>'b' - 32</code> cho ra <code>'B'</code>, còn <code>'b' + 1</code> cho ra <code>'c'</code> — giống như đi tới ô kế bên.</p></div>
 <p>Thư viện <code>ctype.h</code> có sẵn các hàm <code>toupper(c)</code>, <code>tolower(c)</code>, <code>isdigit(c)</code>… (xem Chương 5). Các ký tự đặc biệt viết bằng <b>dãy thoát</b>: <code>'\n'</code> (xuống dòng), <code>'\t'</code> (tab), <code>'\\'</code> (dấu \), <code>'\''</code> (nháy đơn), <code>'\0'</code> (ký tự rỗng, kết thúc chuỗi).</p>
 
 <h3>2.2.3. Chuỗi ký tự (giới thiệu)</h3>
@@ -119,6 +184,9 @@ int main() {
 }</code></pre>
 <pre class="out">Nhap bien so: <i>29A12345</i>
 Bien so: 29A12345, gom 8 ky tu</pre>
+<div class="viz"><p class="cap">Minh họa: mảng <code>bienSo[15]</code> sau khi nhập 29A12345</p>
+<div class="cells"><div class="cell ok"><div class="v">2</div><div class="i">[0]</div></div><div class="cell ok"><div class="v">9</div><div class="i">[1]</div></div><div class="cell ok"><div class="v">A</div><div class="i">[2]</div></div><div class="cell ok"><div class="v">1</div><div class="i">[3]</div></div><div class="cell ok"><div class="v">2</div><div class="i">[4]</div></div><div class="cell ok"><div class="v">3</div><div class="i">[5]</div></div><div class="cell ok"><div class="v">4</div><div class="i">[6]</div></div><div class="cell ok"><div class="v">5</div><div class="i">[7]</div></div><div class="cell end"><div class="v">\0</div><div class="i">[8]</div></div><div class="cell bad"><div class="v">?</div><div class="i">[9]</div></div><div class="cell bad"><div class="v">?</div><div class="i">[10]</div></div><div class="cell bad"><div class="v">?</div><div class="i">[11]</div></div><div class="cell bad"><div class="v">?</div><div class="i">[12]</div></div><div class="cell bad"><div class="v">?</div><div class="i">[13]</div></div><div class="cell bad"><div class="v">?</div><div class="i">[14]</div></div></div>
+<p style="margin:4px 0 0"><span class="tag g">8 ô xanh</span> là ký tự thật — <code>strlen</code> đếm được 8. <span class="tag r">\0</span> là “dấu chấm hết” do máy tự thêm. Các ô còn lại chưa dùng. Vì cần chỗ cho <code>\0</code>, mảng 15 ô chỉ chứa tối đa 14 ký tự.</p></div>
 <div class="note"><code>scanf("%s", ...)</code> chỉ đọc đến dấu cách đầu tiên. Muốn đọc cả dòng có dấu cách (họ tên, địa chỉ) dùng <code>fgets()</code> — trình bày chi tiết ở Chương 5 và <b>Bài 3</b>.</div>
 
 <h3>2.2.4. Kiểu số thực <code>float</code> và <code>double</code></h3>
@@ -138,6 +206,7 @@ int main() {
 Thoi gian: 0.25 gio
 Tuong duong 15.0 phut</pre>
 <div class="warn"><b>Số thực không chính xác tuyệt đối.</b> Máy lưu số thực ở hệ nhị phân nên nhiều giá trị như 0,1 hay 0,4 chỉ được lưu xấp xỉ. Vì vậy: (1) tránh so sánh bằng <code>==</code> giữa hai số thực tính toán ra; (2) khi so sánh biến <code>float</code> với hằng số, nên dùng hằng <code>float</code>: <code>if (nongDo &lt;= 0.4f)</code> (xem <b>Bài 7</b>).</div>
+<div class="analogy"><b>Hình dung:</b> viết 1/3 ở dạng thập phân ta được 0,3333… — viết bao nhiêu chữ số cũng không đủ, đành làm tròn. Máy tính gặp đúng chuyện đó với 0,1 hay 0,4 khi đổi sang hệ nhị phân. Vì vậy <code>0.1 + 0.2</code> trong máy cho ra 0.30000000000000004 chứ không đúng bằng 0.3.</div>
 
 <h2 id="hang">2.3. Hằng</h2>
 <p><b>Hằng</b> là giá trị không thay đổi trong suốt chương trình. Có hai cách khai báo:</p>
@@ -190,6 +259,12 @@ dem = dem - 1;     /* tuong duong:  dem -= 1;  */
 x = x * 2;         /* tuong duong:  x *= 2;    */</code></pre>
 <h3>Toán tử tăng, giảm</h3>
 <p><code>i++</code> / <code>++i</code> tăng <code>i</code> thêm 1; <code>i--</code> / <code>--i</code> giảm 1. Khi đứng riêng thành một câu lệnh, hai dạng là như nhau. Khi nằm trong biểu thức: <code>x = i++;</code> gán rồi mới tăng, <code>x = ++i;</code> tăng rồi mới gán.</p>
+<div class="grid2">
+<div class="viz"><p class="cap"><code>i = 5; x = i++;</code> — “dùng trước, tăng sau”</p>
+<table class="trace"><tr><th>Bước</th><th>x</th><th>i</th></tr><tr><td>Ban đầu</td><td>?</td><td>5</td></tr><tr><td>① Gán x = i</td><td>5</td><td>5</td></tr><tr><td>② Tăng i</td><td>5</td><td>6</td></tr></table></div>
+<div class="viz"><p class="cap"><code>i = 5; x = ++i;</code> — “tăng trước, dùng sau”</p>
+<table class="trace"><tr><th>Bước</th><th>x</th><th>i</th></tr><tr><td>Ban đầu</td><td>?</td><td>5</td></tr><tr><td>① Tăng i</td><td>?</td><td>6</td></tr><tr><td>② Gán x = i</td><td>6</td><td>6</td></tr></table></div>
+</div>
 <h3>Toán tử so sánh và logic</h3>
 <p>Kết quả là <b>1 (đúng)</b> hoặc <b>0 (sai)</b>. Trong C, mọi giá trị khác 0 đều được coi là đúng.</p>
 <table>
@@ -202,6 +277,9 @@ x = x * 2;         /* tuong duong:  x *= 2;    */</code></pre>
 <pre><code>(gio &gt;= 6 &amp;&amp; gio &lt; 14)        /* gio thuoc ca sang          */
 (diem &lt; 0 || diem &gt; 10)       /* diem khong hop le          */
 !(tocDo &gt; gioiHan)            /* khong vuot toc do          */</code></pre>
+<div class="viz"><p class="cap">Minh họa: điều kiện <code>gio &gt;= 6 &amp;&amp; gio &lt; 14</code> trên trục 24 giờ</p>
+<div class="scale"><div style="flex:6;background:#aab4bf">0 – 5 giờ: sai</div><div style="flex:8;background:#4a9a62">6 – 13 giờ: ĐÚNG (ca sáng)</div><div style="flex:10;background:#aab4bf">14 – 23 giờ: sai</div></div>
+<p style="margin:8px 0 0">Với <code>&amp;&amp;</code>, giờ phải thỏa <b>cả hai</b> vế: vế 1 loại phần bên trái 6, vế 2 loại phần từ 14 trở đi — còn lại đúng đoạn màu xanh.</p></div>
 
 <h3>Ép kiểu (type casting)</h3>
 <p>Khi muốn chia hai số nguyên mà lấy kết quả thực, cần ép một toán hạng sang kiểu thực:</p>
@@ -218,6 +296,10 @@ int main() {
 Dung: 6.25
 Dung: 6.25</pre>
 
+<div class="analogy"><b>Hình dung:</b> chia 25 cái bánh cho 4 người. <b>Chia nguyên</b> (<code>25 / 4</code>) giống phát nguyên chiếc: mỗi người 6 cái, chiếc thứ 25 bị bỏ qua. <b>Chia thực</b> (<code>25.0 / 4</code>) giống cắt nhỏ chiếc cuối: mỗi người 6,25 cái. Ép kiểu phải làm <i>trước khi chia</i>; ép sau khi đã chia nguyên thì phần lẻ đã mất rồi.</div>
+<div class="viz"><p class="cap">Minh họa: vị trí đặt ép kiểu quyết định kết quả</p>
+<div class="flow"><div><code>(float)(tong / soNgay)</code></div><span>→</span><div><code>25 / 4</code> = 6<br><small>chia nguyên, mất phần lẻ</small></div><span>→</span><div><code>(float)6</code> = <b>6.00</b> <span class="tag r">sai</span></div></div>
+<div class="flow"><div><code>(float)tong / soNgay</code></div><span>→</span><div><code>25.0 / 4</code><br><small>có một số thực → chia thực</small></div><span>→</span><div><b>6.25</b> <span class="tag g">đúng</span></div></div></div>
 <h3>Thứ tự ưu tiên (từ cao xuống thấp)</h3>
 <ol>
 <li><code>( )</code> — ngoặc tròn</li>
@@ -285,4 +367,15 @@ document.querySelectorAll('pre > code').forEach(function(el){
   out+='<span class="'+cls+'">'+esc(m[0])+'</span>'; last=re.lastIndex; }
  el.innerHTML=out+esc(src.slice(last));
 });
+</script><script>
+/* ==== Minh hoa: bang chay tung buoc, hoat hinh sap xep ==== */
+(function(){
+function ctl(after,n,show){var b=document.createElement('div');b.className='btns';b.innerHTML='<button type="button">◀ Lùi</button><button type="button">Bước tiếp ▶</button><button type="button">Từ đầu</button><button type="button">Hiện hết</button><span></span>';after.parentNode.insertBefore(b,after.nextSibling);var k=0,bt=b.querySelectorAll('button'),lb=b.querySelector('span');function go(x){k=Math.max(0,Math.min(n-1,x));show(k);lb.textContent='Bước '+(k+1)+' / '+n;}bt[0].onclick=function(){go(k-1)};bt[1].onclick=function(){go(k+1)};bt[2].onclick=function(){go(0)};bt[3].onclick=function(){go(n-1)};go(0);}
+document.querySelectorAll('table.trace.step').forEach(function(t){var r=[].slice.call(t.querySelectorAll('tr')).filter(function(x){return x.querySelector('td')});ctl(t,r.length,function(k){r.forEach(function(x,i){x.style.display=i<=k?'':'none';x.classList.toggle('cur',i==k)})});});
+document.querySelectorAll('.bubble').forEach(function(w){var x=w.getAttribute('data-arr').split(',').map(Number),desc=w.getAttribute('data-order')=='desc',n=x.length,S=[{a:x.slice(),j:-1,f:n+1,m:'Mảng ban đầu. Bấm “Bước tiếp” để xem từng phép so sánh.'}];
+for(var i=0;i<n-1;i++){for(var j=0;j<n-1-i;j++){var sw=desc?x[j]<x[j+1]:x[j]>x[j+1];S.push({a:x.slice(),j:j,f:n-i,m:'Lượt i = '+i+', j = '+j+': so sánh a['+j+'] = '+x[j]+' với a['+(j+1)+'] = '+x[j+1]+(sw?' → sai thứ tự, ĐỔI CHỖ':' → đúng thứ tự, giữ nguyên')});if(sw){var t=x[j];x[j]=x[j+1];x[j+1]=t;}}}
+S.push({a:x.slice(),j:-1,f:0,m:'Hoàn tất: mảng đã sắp xếp '+(desc?'giảm':'tăng')+' dần (ô xanh lá là các phần tử đã về đúng chỗ).'});
+var box=document.createElement('div'),msg=document.createElement('p');box.className='cells';msg.style.margin='6px 0';w.appendChild(box);w.appendChild(msg);
+ctl(msg,S.length,function(k){var s=S[k];box.innerHTML=s.a.map(function(v,i){var c=(i==s.j||i==s.j+1)?'cmp':(i>=s.f?'ok':'');return '<div class="cell '+c+'"><div class="v">'+v+'</div><div class="i">['+i+']</div></div>'}).join('');msg.textContent=s.m;});});
+})();
 </script></body></html>

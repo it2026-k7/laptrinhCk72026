@@ -29,6 +29,50 @@ kbd{border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;padding:0 5p
 .card .no{color:var(--blue);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}.card h3{margin:4px 0 8px;color:var(--navy)}.card p{margin:0;color:var(--muted);font-size:14.5px}
 @media(max-width:900px){nav.toc{display:none}main{padding:20px}.wrap{padding:12px}}
 @media print{header,nav.toc,.pager{display:none}main{border:none}}
+
+/* ==== Minh hoa truc quan ==== */
+.analogy{background:#fff8e6;border-left:4px solid #e0a100;padding:12px 16px;border-radius:6px;margin:16px 0}
+.analogy>b:first-child{color:#8a6100}
+.viz{border:1px dashed #b9c8d8;border-radius:10px;padding:14px 18px;margin:18px 0;background:#fbfcfe}
+.viz .cap{font-weight:600;color:var(--navy);margin:0 0 10px;font-size:15px}
+.boxes{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;margin:6px 0}
+.vbox{display:inline-flex;flex-direction:column;align-items:center;font-size:13px;color:var(--muted)}
+.vbox .nm{font:600 14px Consolas,monospace;color:var(--navy);margin-bottom:4px}
+.vbox .v{min-width:70px;padding:10px 12px;border:2px solid var(--blue);border-radius:6px;background:#fff;font:600 17px Consolas,monospace;color:var(--ink);text-align:center}
+.vbox .ad{margin-top:4px;font-family:Consolas,monospace;font-size:12px}
+.vbox.hl .v{background:#fff1d6;border-color:#d9822b}
+.vbox.gray .v{border-color:#aab4bf;color:#8a949e;background:#f3f4f6}
+.cells{display:flex;flex-wrap:wrap;align-items:flex-start;margin:8px 0 8px 2px}
+.cell{display:flex;flex-direction:column;align-items:center}
+.cell .v{width:50px;height:42px;display:flex;align-items:center;justify-content:center;border:2px solid #7f9bbb;margin-left:-2px;background:#fff;font:600 15px Consolas,monospace;transition:background .3s}
+.cell .i{font:12px Consolas,monospace;color:var(--muted);margin-top:3px}
+.cell.hl .v{background:#fff1d6;border-color:#d9822b;position:relative;z-index:1}
+.cell.ok .v{background:#e3f3e7;border-color:#4a9a62;position:relative}
+.cell.bad .v{background:#fbe3e3;border-color:#c0392b;border-style:dashed}
+.cell.cmp .v{background:#dce9fb;border-color:var(--blue);position:relative;z-index:1}
+.cell.end .v{color:#c0392b}
+.arw{align-self:center;font-size:20px;color:var(--muted);padding:0 8px}
+table.trace th,table.trace td{text-align:center;font-family:Consolas,monospace}
+table.trace td.l{text-align:left;font-family:inherit}
+table.trace tr.cur td{background:#fff1d6}
+.btns{margin:8px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btns button{border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:6px;padding:5px 12px;font-size:14px;cursor:pointer}
+.btns button:hover{background:var(--blue);color:#fff}
+.btns span{color:var(--muted);font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:13px;font-weight:600;background:#eaf0f6;color:var(--navy)}
+.tag.g{background:#e3f3e7;color:#2d6a3e}.tag.r{background:#fbe3e3;color:#a12d22}.tag.o{background:#fff1d6;color:#8a5200}
+.anat div{display:flex;gap:14px;align-items:center;padding:8px 12px;border:1px solid var(--line);margin-top:-1px;flex-wrap:wrap}
+.anat code{min-width:200px;background:none;font-weight:600}.anat span{color:var(--muted);font-size:14.5px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:160px;padding:20px 0 22px}
+.bars div{flex:1;background:#b9cde3;border-radius:4px 4px 0 0;position:relative;font:12px Consolas,monospace;text-align:center}
+.bars div span{position:absolute;top:-17px;left:0;right:0}.bars div b{position:absolute;bottom:-19px;left:0;right:0;font-weight:400;color:var(--muted)}
+.bars div.max{background:#d9822b}
+.scale{display:flex;height:36px;border-radius:6px;overflow:hidden;font-size:13px;font-weight:600;color:#fff;text-align:center}
+.scale div{display:flex;align-items:center;justify-content:center}
+.stack div{border:2px solid #7f9bbb;border-radius:6px;padding:6px 10px;margin:4px 0;background:#fff;font:14px Consolas,monospace}
+@media print{.btns{display:none}table.trace tr{display:table-row!important}}
 </style></head><body>
 <header><span class="brand">LẬP TRÌNH C – Học viện Kỹ thuật và Công nghệ an ninh</span><a href="index.html">Trang chủ</a><a href="chuong1.html">Chương 1</a><a href="chuong2.html">Chương 2</a><a href="chuong3.html">Chương 3</a><a href="chuong4.html">Chương 4</a><a href="chuong5.html">Chương 5</a></header>
 <div class="wrap"><nav class="toc"><b>Nội dung</b><a href="#if">3.1. Câu lệnh if</a><a href="#switch">3.2. Câu lệnh switch ... case</a><a href="#for">3.3. Vòng lặp for</a><a href="#while">3.4. Vòng lặp while</a><a href="#do-while">3.5. Vòng lặp do ... while</a><a href="#break">3.6. break, continue và vòng lặp lồng nhau</a><a href="#tom-tat">Tóm tắt chương</a></nav><main><h1>Chương 3. Cấu trúc điều khiển</h1><p class="sub">if, if-else, else if, switch-case, vòng lặp for, while, do-while, break, continue.</p>
@@ -45,7 +89,18 @@ kbd{border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;padding:0 5p
 } else {
     /* khi SAI */
 }</code></pre>
-<div class="flow"><div>Điều kiện?</div><span>Đúng →</span><div>Khối lệnh if</div><span>|</span><div>Sai → Khối lệnh else</div></div>
+<div class="analogy"><b>Hình dung:</b> cán bộ đứng chốt nhìn số trên máy đo tốc độ: <i>nếu</i> quá 60 thì ra hiệu dừng xe, <i>ngược lại</i> cho đi tiếp. Mỗi xe đi vào <b>đúng một</b> trong hai nhánh, không bao giờ cả hai.</div>
+<div class="viz"><p class="cap">Lưu đồ của ví dụ dưới đây</p>
+<svg viewBox="0 0 560 190" style="width:100%;max-width:560px" font-family="Segoe UI,Arial,sans-serif" font-size="14">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5b6672"/></marker></defs>
+<rect x="195" y="4" width="170" height="34" rx="17" fill="#eaf0f6" stroke="#7f9bbb"/><text x="280" y="26" text-anchor="middle">Nhập tocDo</text>
+<line x1="280" y1="38" x2="280" y2="56" stroke="#5b6672" marker-end="url(#ah)"/>
+<polygon points="280,58 385,94 280,130 175,94" fill="#fff1d6" stroke="#d9822b"/><text x="280" y="99" text-anchor="middle" font-weight="600">tocDo &gt; 60 ?</text>
+<polyline points="175,94 85,94 85,138" fill="none" stroke="#5b6672" marker-end="url(#ah)"/><text x="125" y="86" text-anchor="middle" fill="#a12d22" font-weight="600">Đúng</text>
+<polyline points="385,94 475,94 475,138" fill="none" stroke="#5b6672" marker-end="url(#ah)"/><text x="435" y="86" text-anchor="middle" fill="#2d6a3e" font-weight="600">Sai</text>
+<rect x="5" y="140" width="160" height="42" rx="6" fill="#fbe3e3" stroke="#c0392b"/><text x="85" y="157" text-anchor="middle">Khối if:</text><text x="85" y="175" text-anchor="middle">"Vi pham, vuot ..."</text>
+<rect x="395" y="140" width="160" height="42" rx="6" fill="#e3f3e7" stroke="#4a9a62"/><text x="475" y="157" text-anchor="middle">Khối else:</text><text x="475" y="175" text-anchor="middle">"Khong vi pham"</text>
+</svg></div>
 <pre><code>#include &lt;stdio.h&gt;
 
 int main() {
@@ -86,6 +141,14 @@ int main() {
     }
     return 0;
 }</code></pre>
+<div class="viz"><p class="cap">Minh họa: thang điểm được chia thành các “bậc” — mỗi điểm số rơi vào đúng một bậc</p>
+<div class="scale"><div style="flex:5;background:#c0392b">Yếu: 0 – dưới 5</div><div style="flex:1.5;background:#d9822b">TB</div><div style="flex:1.5;background:#2e6da4">Khá</div><div style="flex:2;background:#4a9a62">Giỏi: 8 – 10</div></div>
+<p style="margin:4px 0 12px;font-size:13.5px;color:var(--muted)">0 ─── Yếu ─── 5 ── TB ── 6.5 ── Khá ── 8 ── Giỏi ── 10</p>
+<p style="margin:0 0 6px">Máy kiểm tra từng cửa từ trên xuống với <b>diem = 7.2</b> (bấm để xem từng bước):</p>
+<table class="trace step"><tr><th>Điều kiện kiểm tra</th><th>Kết quả</th><th>Máy làm gì</th></tr>
+<tr><td>diem &lt; 0 || diem &gt; 10</td><td>sai</td><td class="l">bỏ qua, xét cửa tiếp</td></tr>
+<tr><td>diem &gt;= 8</td><td>sai</td><td class="l">bỏ qua, xét cửa tiếp</td></tr>
+<tr><td>diem &gt;= 6.5</td><td><b>ĐÚNG</b></td><td class="l">in <b>Kha</b> và <b>thoát</b> — các cửa phía dưới không được xét nữa</td></tr></table></div>
 <div class="tip">Nhờ tính chất “kiểm tra lần lượt”, nhánh <code>else if (diem &gt;= 6.5)</code> không cần viết thêm <code>&amp;&amp; diem &lt; 8</code>. Hãy sắp xếp điều kiện theo thứ tự hợp lý (từ lớn xuống nhỏ hoặc ngược lại).</div>
 
 <h3>if lồng nhau</h3>
@@ -151,6 +214,20 @@ int main() {
     }
     return 0;
 }</code></pre>
+<div class="analogy"><b>Hình dung:</b> <code>switch</code> giống <b>bảng chọn của tổng đài</b>: “bấm A gặp bộ phận mô tô, bấm B gặp bộ phận ô tô…”. Máy nhảy thẳng tới <code>case</code> khớp giá trị, không phải dò từng điều kiện như if. <code>break</code> là “gác máy” sau khi phục vụ xong.</div>
+<div class="grid2">
+<div class="viz"><p class="cap">Có <code>break</code> — nhập <b>B</b></p>
+<pre><code>case 'B': printf("O to con\n");
+          break;
+case 'C': printf("Xe tai\n");</code></pre>
+<pre class="out">O to con</pre></div>
+<div class="viz"><p class="cap">Quên <code>break</code> — nhập <b>B</b></p>
+<pre><code>case 'B': printf("O to con\n");
+          /* quen break */
+case 'C': printf("Xe tai\n");</code></pre>
+<pre class="out">O to con
+Xe tai      &lt;-- "roi" xuong case 'C'</pre></div>
+</div>
 <div class="warn"><b>Quên <code>break</code></b> là lỗi phổ biến: chương trình sẽ “rơi” xuống thực hiện tiếp các case bên dưới cho đến khi gặp <code>break</code> hoặc hết switch. Đôi khi tính chất này được cố ý tận dụng (như <code>'A'</code> và <code>'a'</code> ở trên).</div>
 <table>
 <tr><th>Tiêu chí</th><th>if ... else if</th><th>switch ... case</th></tr>
@@ -185,6 +262,14 @@ So vu ngay 1: <i>4</i>
 So vu ngay 2: <i>7</i>
 So vu ngay 3: <i>2</i>
 Tong: 13 vu, trung binh 4.33 vu/ngay</pre>
+<div class="viz"><p class="cap">Chạy từng bước với dữ liệu trên (n = 3) — bấm “Bước tiếp” để theo dõi biến thay đổi</p>
+<table class="trace step"><tr><th>Bước</th><th>i</th><th>i &lt;= n ?</th><th>soVu nhập</th><th>tong</th></tr>
+<tr><td class="l">Khởi tạo</td><td>1</td><td>–</td><td>–</td><td>0</td></tr>
+<tr><td class="l">Lần lặp 1</td><td>1</td><td>đúng</td><td>4</td><td>0 + 4 = 4</td></tr>
+<tr><td class="l">Lần lặp 2</td><td>2</td><td>đúng</td><td>7</td><td>4 + 7 = 11</td></tr>
+<tr><td class="l">Lần lặp 3</td><td>3</td><td>đúng</td><td>2</td><td>11 + 2 = 13</td></tr>
+<tr><td class="l">Kiểm tra lần nữa</td><td>4</td><td><b>sai → thoát</b></td><td>–</td><td>13</td></tr></table>
+<p style="margin:4px 0 0">Biến <code>tong</code> giống <b>két đếm tiền</b>: bắt đầu bằng 0, mỗi vòng bỏ thêm số mới vào. Quên <code>tong = 0</code> thì két đã có sẵn “tiền rác”.</p></div>
 <p>Các biến thể: đếm ngược <code>for (i = 10; i &gt;= 1; i--)</code>; bước nhảy 2 <code>for (i = 0; i &lt;= 100; i += 2)</code>.</p>
 <h3>Mẫu thuật toán thường dùng trong vòng lặp</h3>
 <ul>
@@ -210,6 +295,16 @@ int main() {
     return 0;
 }</code></pre>
 <pre class="out">Tong cac chu so: 20</pre>
+<div class="viz"><p class="cap">Chạy từng bước: mỗi vòng “bóc” một chữ số cuối, giống bóc từng lớp vỏ</p>
+<table class="trace step"><tr><th>ma (đầu vòng)</th><th>ma &gt; 0 ?</th><th>ma % 10</th><th>tong</th><th>ma / 10</th></tr>
+<tr><td>371900</td><td>đúng</td><td>0</td><td>0</td><td>37190</td></tr>
+<tr><td>37190</td><td>đúng</td><td>0</td><td>0</td><td>3719</td></tr>
+<tr><td>3719</td><td>đúng</td><td>9</td><td>9</td><td>371</td></tr>
+<tr><td>371</td><td>đúng</td><td>1</td><td>10</td><td>37</td></tr>
+<tr><td>37</td><td>đúng</td><td>7</td><td>17</td><td>3</td></tr>
+<tr><td>3</td><td>đúng</td><td>3</td><td>20</td><td>0</td></tr>
+<tr><td>0</td><td><b>sai → thoát</b></td><td>–</td><td><b>20</b></td><td>–</td></tr></table>
+<p style="margin:4px 0 0">Không cần biết trước mã có bao nhiêu chữ số — vòng lặp tự dừng khi <code>ma</code> về 0. Đó là lúc nên dùng <code>while</code>.</p></div>
 
 <h2 id="do-while">3.5. Vòng lặp do ... while</h2>
 <p>Thân vòng lặp chạy trước, điều kiện kiểm tra <b>sau</b> — do đó luôn chạy <b>ít nhất một lần</b>. Rất phù hợp với việc nhập dữ liệu có kiểm tra và hiển thị menu. Lưu ý dấu <code>;</code> sau <code>while (...)</code>.</p>
@@ -234,6 +329,11 @@ int main() {
 Khong hop le, nhap lai!
 Nhap gio (0-23): <i>15</i>
 Gio hop le: 15</pre>
+<div class="analogy"><b>Hình dung:</b> <code>do ... while</code> giống <b>cổng kiểm soát</b>: ai đến cũng phải xuất trình giấy tờ <i>ít nhất một lần</i>, rồi mới biết hợp lệ hay phải quay lại làm lại. <code>while</code> thì giống hỏi trước “có ai cần vào không?” — nếu không ai thì không làm gì cả.</div>
+<div class="grid2">
+<div class="viz"><p class="cap"><code>while</code>: hỏi trước, làm sau</p><div class="flow"><div>Điều kiện?</div><span>đúng →</span><div>Thân lặp</div><span>↺</span></div><p style="margin:0;font-size:14px">Điều kiện sai ngay từ đầu → thân lặp chạy <b>0 lần</b>.</p></div>
+<div class="viz"><p class="cap"><code>do ... while</code>: làm trước, hỏi sau</p><div class="flow"><div>Thân lặp</div><span>→</span><div>Điều kiện?</div><span>đúng ↺</span></div><p style="margin:0;font-size:14px">Thân lặp luôn chạy <b>ít nhất 1 lần</b>.</p></div>
+</div>
 
 <h3>So sánh ba loại vòng lặp</h3>
 <table>
@@ -267,6 +367,9 @@ int main() {
 <pre class="out">Xe 2 vi pham: 92 km/h
 Xe 4 vi pham: 101 km/h
 Phat hien xe chay tren 100 km/h, dung kiem tra!</pre>
+<div class="viz"><p class="cap">Minh họa: vòng lặp đi qua từng xe</p>
+<div class="cells"><div class="cell "><div class="v">75</div><div class="i">xe 1</div></div><div class="cell ok"><div class="v">92</div><div class="i">xe 2</div></div><div class="cell "><div class="v">80</div><div class="i">xe 3</div></div><div class="cell bad"><div class="v">101</div><div class="i">xe 4</div></div><div class="cell "><div class="v">68</div><div class="i">xe 5</div></div><div class="cell "><div class="v">85</div><div class="i">xe 6</div></div></div>
+<p style="margin:4px 0 0"><span class="tag">xe 1, 3</span> ≤ 80 → <code>continue</code>: bỏ qua phần còn lại, sang xe kế. <span class="tag g">xe 2</span> in ra rồi đi tiếp. <span class="tag r">xe 4</span> in ra, &gt; 100 → <code>break</code>: <b>thoát hẳn</b> vòng lặp — xe 5, 6 (dù xe 6 = 85 km/h vi phạm) không được xét nữa.</p></div>
 <p><b>Vòng lặp lồng nhau:</b> vòng lặp trong chạy hết một lượt cho mỗi lần lặp của vòng ngoài. Ví dụ in bảng lịch trực 3 tổ × 7 ngày:</p>
 <pre><code>for (to = 1; to &lt;= 3; to++) {
     printf("To %d:", to);
@@ -275,6 +378,12 @@ Phat hien xe chay tren 100 km/h, dung kiem tra!</pre>
     }
     printf("\n");
 }</code></pre>
+<div class="viz"><p class="cap">Minh họa: kết quả vòng lặp lồng — vòng trong chạy hết 7 ngày rồi vòng ngoài mới sang tổ kế</p>
+<table class="trace"><tr><th>to \ ngay</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+<tr><th>To 1</th><td>N1</td><td>N2</td><td>N3</td><td>N4</td><td>N5</td><td>N6</td><td>N7</td></tr>
+<tr><th>To 2</th><td>N1</td><td>N2</td><td>N3</td><td>N4</td><td>N5</td><td>N6</td><td>N7</td></tr>
+<tr><th>To 3</th><td>N1</td><td>N2</td><td>N3</td><td>N4</td><td>N5</td><td>N6</td><td>N7</td></tr></table>
+<p style="margin:4px 0 0">Giống <b>kim giờ và kim phút</b>: kim phút (vòng trong) quay đủ một vòng thì kim giờ (vòng ngoài) mới nhích một nấc. Tổng số lần in = 3 × 7 = 21.</p></div>
 <div class="warn"><b>Vòng lặp vô hạn</b> xảy ra khi điều kiện không bao giờ sai, ví dụ quên tăng biến đếm: <code>while (i &lt; 10) { printf("%d", i); }</code>. Nhấn <kbd>Ctrl</kbd>+<kbd>C</kbd> để dừng chương trình.</div>
 
 <h2 id="tom-tat">Tóm tắt chương</h2>
@@ -293,4 +402,15 @@ document.querySelectorAll('pre > code').forEach(function(el){
   out+='<span class="'+cls+'">'+esc(m[0])+'</span>'; last=re.lastIndex; }
  el.innerHTML=out+esc(src.slice(last));
 });
+</script><script>
+/* ==== Minh hoa: bang chay tung buoc, hoat hinh sap xep ==== */
+(function(){
+function ctl(after,n,show){var b=document.createElement('div');b.className='btns';b.innerHTML='<button type="button">◀ Lùi</button><button type="button">Bước tiếp ▶</button><button type="button">Từ đầu</button><button type="button">Hiện hết</button><span></span>';after.parentNode.insertBefore(b,after.nextSibling);var k=0,bt=b.querySelectorAll('button'),lb=b.querySelector('span');function go(x){k=Math.max(0,Math.min(n-1,x));show(k);lb.textContent='Bước '+(k+1)+' / '+n;}bt[0].onclick=function(){go(k-1)};bt[1].onclick=function(){go(k+1)};bt[2].onclick=function(){go(0)};bt[3].onclick=function(){go(n-1)};go(0);}
+document.querySelectorAll('table.trace.step').forEach(function(t){var r=[].slice.call(t.querySelectorAll('tr')).filter(function(x){return x.querySelector('td')});ctl(t,r.length,function(k){r.forEach(function(x,i){x.style.display=i<=k?'':'none';x.classList.toggle('cur',i==k)})});});
+document.querySelectorAll('.bubble').forEach(function(w){var x=w.getAttribute('data-arr').split(',').map(Number),desc=w.getAttribute('data-order')=='desc',n=x.length,S=[{a:x.slice(),j:-1,f:n+1,m:'Mảng ban đầu. Bấm “Bước tiếp” để xem từng phép so sánh.'}];
+for(var i=0;i<n-1;i++){for(var j=0;j<n-1-i;j++){var sw=desc?x[j]<x[j+1]:x[j]>x[j+1];S.push({a:x.slice(),j:j,f:n-i,m:'Lượt i = '+i+', j = '+j+': so sánh a['+j+'] = '+x[j]+' với a['+(j+1)+'] = '+x[j+1]+(sw?' → sai thứ tự, ĐỔI CHỖ':' → đúng thứ tự, giữ nguyên')});if(sw){var t=x[j];x[j]=x[j+1];x[j+1]=t;}}}
+S.push({a:x.slice(),j:-1,f:0,m:'Hoàn tất: mảng đã sắp xếp '+(desc?'giảm':'tăng')+' dần (ô xanh lá là các phần tử đã về đúng chỗ).'});
+var box=document.createElement('div'),msg=document.createElement('p');box.className='cells';msg.style.margin='6px 0';w.appendChild(box);w.appendChild(msg);
+ctl(msg,S.length,function(k){var s=S[k];box.innerHTML=s.a.map(function(v,i){var c=(i==s.j||i==s.j+1)?'cmp':(i>=s.f?'ok':'');return '<div class="cell '+c+'"><div class="v">'+v+'</div><div class="i">['+i+']</div></div>'}).join('');msg.textContent=s.m;});});
+})();
 </script></body></html>
